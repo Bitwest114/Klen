@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Coffein.Views.LoginView" x:CompileBindings="False">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <Border MaxWidth="440" Margin="20,28" VerticalAlignment="Center" CornerRadius="28"
+            Background="#1E2C23" BorderBrush="#354A3B" BorderThickness="1"
+            BoxShadow="0 8 26 0 #24162D20" ClipToBounds="True">
+      <StackPanel Spacing="0">
+        <Border Padding="24" CornerRadius="27,27,0,0">
+          <Border.Background>
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+              <GradientStop Color="#142A20" Offset="0"/>
+              <GradientStop Color="#28533B" Offset="1"/>
+            </LinearGradientBrush>
+          </Border.Background>
+          <Grid ColumnDefinitions="76,*">
+            <Border Width="68" Height="68" CornerRadius="17" ClipToBounds="True" HorizontalAlignment="Left">
+              <Image Source="avares://Coffein/Assets/Brand/coffein-icon.png" Stretch="Uniform"/>
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3" Margin="8,0,0,0">
+              <TextBlock Text="Coffein" FontSize="32" FontWeight="Bold" Foreground="White"/>
+              <TextBlock Classes="eyebrow" Text="POS · ТЕРМІНАЛ" Foreground="#F0C879"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <StackPanel Margin="24" Spacing="12">
+          <TextBlock Text="Вхід працівника" FontSize="24" FontWeight="Bold"/>
+          <TextBlock Text="Введи свій код, щоб приймати замовлення та розраховувати гостей."
+                     TextWrapping="Wrap" Foreground="#A8B8A9"/>
+          <TextBox Text="{Binding Password, Mode=TwoWay}" PasswordChar="●" PlaceholderText="Код працівника" Height="52" FontSize="18"/>
+          <TextBlock IsVisible="{Binding HasNotice}" Text="{Binding Notice}" Foreground="#FFA58D" TextWrapping="Wrap"/>
+          <Button Classes="primary" HorizontalAlignment="Stretch" Content="Увійти" Command="{Binding LoginCommand}"/>
+          <TextBlock Text="Навчальні коди · Максим 5555520 · Олена 1234" FontSize="12" Foreground="#A8B8A9" TextWrapping="Wrap"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </ScrollViewer>
+</UserControl>

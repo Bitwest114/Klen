@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:Coffein.Views"
+             x:Class="Coffein.Views.TablesView" x:Name="Root"
+             x:CompileBindings="False">
+  <Grid RowDefinitions="Auto,Auto,Auto,Auto" Margin="18,16" VerticalAlignment="Top">
+    <Grid ColumnDefinitions="44,*" Margin="0,0,0,18">
+      <Button Content="‹" FontSize="29" Background="#293A2F" Width="44" Height="44" Command="{Binding BackCommand}"/>
+      <TextBlock Grid.Column="1" Text="Вибір столика" FontSize="25" FontWeight="Bold" VerticalAlignment="Center" Margin="12,0,0,0"/>
+    </Grid>
+    <TextBlock Grid.Row="1" Text="Обери столик для поточного замовлення." TextWrapping="Wrap" Foreground="#A8B8A9" Margin="0,0,0,12"/>
+    <ItemsControl Grid.Row="2" ItemsSource="{Binding Tables}">
+      <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <Button Classes="primary" Content="{Binding}" HorizontalAlignment="Stretch" Margin="0,0,8,8"
+                  Command="{Binding #Root.DataContext.SelectTableCommand}" CommandParameter="{Binding}"/>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+    <Button Grid.Row="3" Classes="primary" Content="З собою" HorizontalAlignment="Stretch" Command="{Binding SelectTakeawayCommand}"/>
+  </Grid>
+</UserControl>
