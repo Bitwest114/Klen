@@ -50,6 +50,7 @@
         <StackPanel Spacing="3">
           <TextBlock Classes="eyebrow" Text="●  ПОТОЧНЕ ЗАМОВЛЕННЯ" Foreground="#F0C879"/>
           <TextBlock Text="{Binding TableText}" FontSize="29" FontWeight="Bold" Foreground="#FFFFFF"/>
+          <TextBlock IsVisible="{Binding IsAddingToCheck}" Text="Дозамовлення до відкритого чека" FontSize="13" Foreground="#F0C879"/>
         </StackPanel>
         <Button Grid.Column="1" Command="{Binding OpenTablesCommand}" Background="#345841" Foreground="#FFFFFF"
                 Padding="13,9" VerticalAlignment="Center" Content="Змінити"/>

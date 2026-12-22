@@ -16,6 +16,16 @@
           <TextBlock Text="{Binding SelectedCheck.TotalText}" FontSize="26" FontWeight="Bold"/>
         </StackPanel>
       </Border>
+      <TextBlock IsVisible="{Binding HasNotice}" Text="{Binding Notice}" Foreground="#D6B36D" TextWrapping="Wrap"/>
+      <TextBlock Text="Робота із замовленням" FontSize="19" FontWeight="Bold"/>
+      <TextBlock Text="{Binding KitchenStatus}" Foreground="#A8B8A9"/>
+      <Button Classes="primary" HorizontalAlignment="Stretch" Content="1 · Передати на кухню"
+              IsEnabled="{Binding CanSendKitchen}" Command="{Binding SendKitchenCommand}"/>
+      <TextBlock Text="{Binding BillStatus}" Foreground="#A8B8A9"/>
+      <Button Classes="primary" HorizontalAlignment="Stretch" Content="2 · Друк рахунку"
+              IsEnabled="{Binding CanPrintBill}" Command="{Binding PrintBillCommand}"/>
+      <Button Background="#293A2F" Height="44" HorizontalAlignment="Stretch" Content="+ Дозамовлення"
+              Command="{Binding AddToCheckCommand}"/>
       <TextBlock Text="Спосіб оплати" FontSize="19" FontWeight="Bold"/>
       <Grid ColumnDefinitions="*,*" >
         <Button Classes="tab" Classes.active="{Binding CashSelected}" Content="Готівка" Margin="0,0,6,0"
@@ -23,8 +33,7 @@
         <Button Grid.Column="1" Classes="tab" Classes.active="{Binding CardSelected}" Content="Картка"
                 Command="{Binding SelectPaymentCommand}" CommandParameter="Картка"/>
       </Grid>
-      <TextBlock IsVisible="{Binding HasNotice}" Text="{Binding Notice}" Foreground="#FFA58D" TextWrapping="Wrap"/>
-      <Button Classes="primary" HorizontalAlignment="Stretch" Content="Закрити чек" IsEnabled="{Binding CanClose}" Command="{Binding CloseCheckCommand}"/>
+      <Button Classes="primary" HorizontalAlignment="Stretch" Content="3 · Закрити чек" IsEnabled="{Binding CanClose}" Command="{Binding CloseCheckCommand}"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

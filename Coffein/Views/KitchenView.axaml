@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Coffein.Views.KitchenView" x:Name="Root" x:CompileBindings="False">
+  <Grid RowDefinitions="Auto,*" Margin="18,16" MaxWidth="760">
+    <Grid ColumnDefinitions="44,*" Margin="0,0,0,16">
+      <Button Content="‹" FontSize="29" Background="#293A2F" Width="44" Height="44" Command="{Binding BackCommand}"/>
+      <TextBlock Grid.Column="1" Text="Черга кухні" FontSize="25" FontWeight="Bold" Margin="12,0,0,0" VerticalAlignment="Center"/>
+    </Grid>
+    <ScrollViewer Grid.Row="1">
+      <StackPanel Spacing="10">
+        <TextBlock IsVisible="{Binding HasNotice}" Text="{Binding Notice}" Foreground="#F0C879" TextWrapping="Wrap"/>
+        <TextBlock IsVisible="{Binding !HasKitchenJobs}" Text="Нових завдань немає." Foreground="#A8B8A9"/>
+        <ItemsControl ItemsSource="{Binding KitchenJobs}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border Classes="card" Padding="16" Margin="0,0,0,10">
+                <StackPanel Spacing="9">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="{Binding TableText}" FontSize="20" FontWeight="Bold"/>
+                    <TextBlock Grid.Column="1" Text="{Binding TimeText}" Foreground="#D6B36D"/>
+                  </Grid>
+                  <TextBlock Text="{Binding Items}" TextWrapping="Wrap"/>
+                  <Button Classes="primary" Content="Готово" HorizontalAlignment="Stretch"
+                          Command="{Binding #Root.DataContext.MarkReadyCommand}" CommandParameter="{Binding}"/>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

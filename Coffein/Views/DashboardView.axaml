@@ -50,6 +50,9 @@
           </StackPanel>
         </Border>
       </Grid>
+      <Button Classes="primary" IsVisible="{Binding IsAdmin}" Content="Адмінпанель Максима"
+              Command="{Binding OpenAdminCommand}" HorizontalAlignment="Stretch"/>
+      <Button Classes="tab" Content="Кухня · черга замовлень" Command="{Binding OpenKitchenCommand}"/>
       <Grid ColumnDefinitions="*,*">
         <Button Classes="tab" Content="Усі чеки" Command="{Binding OpenChecksPageCommand}" Margin="0,0,6,0"/>
         <Button Grid.Column="1" Classes="tab" Content="Статистика" Command="{Binding OpenStatsCommand}" Margin="6,0,0,0"/>
