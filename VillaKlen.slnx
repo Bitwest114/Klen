@@ -1,5 +1,3 @@
 <Solution>
-  <Project Path="VillaKlen.Desktop/VillaKlen.Desktop.csproj" />
-  <Project Path="VillaKlen.Browser/VillaKlen.Browser.csproj" />
   <Project Path="VillaKlen/VillaKlen.csproj" />
 </Solution>

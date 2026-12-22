@@ -1,6 +1,6 @@
 {
     "profiles": {
-    "VillaKlen.Browser": {
+    "VillaKlen": {
         "commandName": "Project",
         "launchBrowser": true,
         "environmentVariables": {

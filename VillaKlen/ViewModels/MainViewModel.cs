@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -31,6 +32,10 @@ public record SavedOrder(int Table, string Items, int Total, DateTime Created,
     public string TotalText => $"{Total} ₴";
     public string PaymentText => Status == "Відкрито" ? "Очікує оплати" : Payment;
 }
+
+[JsonSourceGenerationOptions(WriteIndented = true)]
+[JsonSerializable(typeof(List<SavedOrder>))]
+internal partial class OrderJsonContext : JsonSerializerContext;
 
 public partial class MainViewModel : ObservableObject
 {
@@ -108,7 +113,7 @@ public partial class MainViewModel : ObservableObject
         {
             var json = OrderStorage.Read();
             if (!string.IsNullOrEmpty(json))
-                foreach (var order in JsonSerializer.Deserialize<List<SavedOrder>>(json) ?? new())
+                foreach (var order in JsonSerializer.Deserialize(json, OrderJsonContext.Default.ListSavedOrder) ?? new())
                     Orders.Add(order);
         }
         catch (Exception) { Notice = "Не вдалося прочитати історію замовлень."; }
@@ -252,7 +257,7 @@ public partial class MainViewModel : ObservableObject
         else updated[updated.IndexOf(existing)] = order;
         try
         {
-            OrderStorage.Write(JsonSerializer.Serialize(updated, new JsonSerializerOptions { WriteIndented = true }));
+            OrderStorage.Write(JsonSerializer.Serialize(updated, OrderJsonContext.Default.ListSavedOrder));
             if (existing == null) Orders.Insert(0, order);
             else Orders[Orders.IndexOf(existing)] = order;
             Cart.Clear(); Payment = ""; RefreshCart(); RefreshStatistics();
@@ -272,7 +277,7 @@ public partial class MainViewModel : ObservableObject
         updated[index] = closed;
         try
         {
-            OrderStorage.Write(JsonSerializer.Serialize(updated, new JsonSerializerOptions { WriteIndented = true }));
+            OrderStorage.Write(JsonSerializer.Serialize(updated, OrderJsonContext.Default.ListSavedOrder));
             Orders[index] = closed;
             SelectedCheck = null; Payment = ""; RefreshChecks();
             Page = "checks"; Notice = "Чек закрито.";
