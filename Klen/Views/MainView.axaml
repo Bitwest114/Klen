@@ -78,6 +78,7 @@
   </UserControl.Styles>
   <Grid>
     <views:LoginView IsVisible="{Binding IsLogin}"/>
+    <views:DashboardView IsVisible="{Binding IsDashboard}"/>
     <views:MenuView IsVisible="{Binding IsMenu}"/>
     <views:CartView IsVisible="{Binding IsCart}"/>
     <views:TablesView IsVisible="{Binding IsTables}"/>

@@ -23,6 +23,7 @@ public partial class MainViewModel : ObservableObject
     public bool HasSearch => !string.IsNullOrWhiteSpace(SearchText);
     public bool NoResults => Products.Count == 0;
     public bool IsLogin => Page == "login";
+    public bool IsDashboard => Page == "dashboard";
     public bool IsStats => Page == "stats";
     public bool IsChecks => Page == "checks";
     public bool IsCheckout => Page == "checkout";
@@ -48,6 +49,7 @@ public partial class MainViewModel : ObservableObject
     public bool CanClose => SelectedCheck != null && (CashSelected || CardSelected);
     public IEnumerable<SavedOrder> OpenChecks => Orders.Where(o => o.Status == "Відкрито");
     public bool HasOpenChecks => OpenChecks.Any();
+    public string OpenChecksCount => OpenChecks.Count().ToString();
     public IEnumerable<SavedOrder> TodayOrders => Orders.Where(o => o.Status == "Закрито" && (o.ClosedAt ?? o.Created).Date == DateTime.Today);
     public bool HasNoTodayOrders => !TodayOrders.Any();
     public string TodayCount => TodayOrders.Count().ToString();
@@ -72,7 +74,7 @@ public partial class MainViewModel : ObservableObject
     {
         OnPropertyChanged(nameof(IsMenu)); OnPropertyChanged(nameof(IsCart));
         OnPropertyChanged(nameof(IsTables)); OnPropertyChanged(nameof(IsHistory));
-        OnPropertyChanged(nameof(IsLogin)); OnPropertyChanged(nameof(IsStats));
+        OnPropertyChanged(nameof(IsLogin)); OnPropertyChanged(nameof(IsDashboard)); OnPropertyChanged(nameof(IsStats));
         OnPropertyChanged(nameof(IsChecks)); OnPropertyChanged(nameof(IsCheckout));
     }
     partial void OnCategoryChanged(string value)
@@ -98,6 +100,7 @@ public partial class MainViewModel : ObservableObject
     private void RefreshChecks()
     {
         OnPropertyChanged(nameof(OpenChecks)); OnPropertyChanged(nameof(HasOpenChecks));
+        OnPropertyChanged(nameof(OpenChecksCount));
         OnPropertyChanged(nameof(HasOrders)); RefreshStatistics();
     }
     private void RefreshStatistics()
@@ -128,7 +131,7 @@ public partial class MainViewModel : ObservableObject
         Employee = name;
         Payment = "";
         Notice = "";
-        Page = "menu";
+        Page = "dashboard";
         OnPropertyChanged(nameof(CanSave));
         RefreshStatistics();
     }
@@ -139,6 +142,8 @@ public partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(CanSave));
     }
     [RelayCommand] private void SelectPayment(string method) => Payment = method;
+    [RelayCommand] private void OpenDashboard() { Page = "dashboard"; Notice = ""; }
+    [RelayCommand] private void NewOrder() { Page = "menu"; Notice = ""; }
     [RelayCommand] private void OpenStats() { RefreshStatistics(); Page = "stats"; Notice = ""; }
     [RelayCommand] private void OpenChecksPage() { Page = "checks"; Notice = ""; }
     [RelayCommand] private void OpenCheck(SavedOrder order)
@@ -192,7 +197,16 @@ public partial class MainViewModel : ObservableObject
     }
     [RelayCommand] private void ClearCart() { Cart.Clear(); Payment = ""; RefreshCart(); Notice = ""; }
     [RelayCommand] private void OpenHistory() { Page = "history"; Notice = ""; }
-    [RelayCommand] private void Back() { Page = "menu"; Notice = ""; }
+    [RelayCommand] private void Back()
+    {
+        Page = Page switch
+        {
+            "stats" or "checks" => "dashboard",
+            "history" => "checks",
+            _ => "menu"
+        };
+        Notice = "";
+    }
     [RelayCommand] private void SelectTable(int number) { Table = number; Page = "menu"; }
     [RelayCommand] private void SelectTakeaway() { Table = 0; Page = "menu"; }
     [RelayCommand] private void SaveOrder()
@@ -213,7 +227,7 @@ public partial class MainViewModel : ObservableObject
             else Orders[Orders.IndexOf(existing)] = order;
             Cart.Clear(); Payment = ""; RefreshCart(); RefreshStatistics();
             RefreshChecks();
-            Page = "menu";
+            Page = "dashboard";
             Notice = $"Чек збережено · {TableText}";
         }
         catch (Exception) { Notice = "Не вдалося зберегти. Спробуй ще раз."; }

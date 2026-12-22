@@ -18,9 +18,9 @@
         </StackPanel>
         <TextBlock Text="{Binding Employee}" FontSize="12" Foreground="#A8B8A9" TextTrimming="CharacterEllipsis"/>
       </StackPanel>
-      <Button Grid.Column="2" Command="{Binding OpenChecksPageCommand}" Background="#293A2F" Width="42" Height="44" Padding="0"
-              AutomationProperties.Name="Відкриті чеки" ToolTip.Tip="Відкриті чеки">
-        <Path Data="M5,3 L19,3 L19,21 L16,19 L13,21 L10,19 L7,21 L5,19 Z M8,8 L16,8 M8,12 L16,12"
+      <Button Grid.Column="2" Command="{Binding OpenDashboardCommand}" Background="#293A2F" Width="42" Height="44" Padding="0"
+              AutomationProperties.Name="Головна" ToolTip.Tip="Головна">
+        <Path Data="M3,11 L12,3 L21,11 M6,10 L6,21 L10,21 L10,15 L14,15 L14,21 L18,21 L18,10"
               Stroke="#D6B36D" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Width="21" Height="21" Stretch="Uniform"/>
       </Button>
       <Button Grid.Column="3" Command="{Binding OpenStatsCommand}" Background="#293A2F" Width="42" Height="44" Padding="0"
