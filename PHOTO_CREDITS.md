@@ -1,19 +1,19 @@
 # Фотографії меню
 
-Картки створено з фотографій Pexels. Предмети вирізано та розміщено на спільному фоні. Кольори і масштаб скориговано.
+Кавові картки, позначені «Меню Шамі», кадровано з фотографій цього меню. Дозвіл правовласника на повторне використання не підтверджено. Решта карток складається з фотографій Pexels на спільному фоні.
 
 | Файл | Джерело |
 | --- | --- |
-| coffee-espresso.jpg | [Pexels 5461662](https://www.pexels.com/photo/5461662/) |
-| coffee-doppio.jpg | [Pexels 28935721](https://www.pexels.com/photo/28935721/) |
-| coffee-americano.jpg | [Pexels 32013899](https://www.pexels.com/photo/32013899/) |
-| coffee-americano-milk.jpg | [Pexels 13859936](https://www.pexels.com/photo/13859936/) |
-| coffee-cappuccino.jpg | [Pexels 11160146](https://www.pexels.com/photo/11160146/) |
+| coffee-espresso.jpg | [Меню «Шамі»](https://img.ps.me/20059/75da0b38-7511-445d-9e01-b6c68131516d_image.jpeg) — [сторінка меню](https://shami2.ps.me/category/bar), кадрування |
+| coffee-doppio.jpg | [Меню «Шамі»](https://img.ps.me/20059/124027d5-ef2f-4f82-89aa-e2e7bdc787ea_image.jpeg) — [сторінка меню](https://shami2.ps.me/category/bar), кадрування |
+| coffee-americano.jpg | [Меню «Шамі»](https://img.ps.me/20059/52a179b1-2222-4e31-a33a-59acd0eac3d3_image.jpeg) — [сторінка меню](https://shami2.ps.me/category/bar), кадрування |
+| coffee-americano-milk.jpg | [Меню «Шамі»](https://img.ps.me/20059/92d2c78d-87dd-4169-96b5-217f69cc4efc_image.jpeg) — [сторінка меню](https://shami2.ps.me/category/bar), кадрування |
+| coffee-cappuccino.jpg | [Меню «Шамі»](https://img.ps.me/20059/5e382cde-603d-431f-b026-e40810080fdf_image.jpeg) — [сторінка меню](https://shami2.ps.me/category/bar), кадрування |
 | coffee-raf.jpg | [Pexels 22884700](https://www.pexels.com/photo/22884700/) |
-| coffee-flat-white.jpg | [Pexels 20359825](https://www.pexels.com/photo/20359825/) |
-| coffee-latte.jpg | [Pexels 12821522](https://www.pexels.com/photo/12821522/) |
-| coffee-iced-latte.jpg | [Pexels 23695268](https://www.pexels.com/photo/23695268/) |
-| coffee-bumblebee.jpg | [Pexels 24039577](https://www.pexels.com/photo/24039577/) |
+| coffee-flat-white.jpg | [Меню «Шамі»](https://img.ps.me/20059/93d54c4c-ef7a-4473-88bb-981484b6e0b2_image.jpeg) — [сторінка меню](https://shami2.ps.me/category/bar), кадрування |
+| coffee-latte.jpg | [Меню «Шамі»](https://img.ps.me/20059/1776a8b2-b07f-409d-aded-eb465c1bcebc_image.jpeg) — [сторінка меню](https://shami2.ps.me/category/bar), кадрування |
+| coffee-iced-latte.jpg | [Меню «Шамі»](https://img.ps.me/20059/90f58807-8fa5-4a94-81b9-f641841b338b_image.jpeg) — [сторінка меню](https://shami2.ps.me/category/bar), кадрування |
+| coffee-bumblebee.jpg | [Меню «Шамі»](https://img.ps.me/20059/2b269c0e-d28a-45dc-99d8-21f86719f704_image.jpeg) — [сторінка меню](https://shami2.ps.me/category/bar), кадрування |
 | coffee-glace.jpg | [Pexels 8004630](https://www.pexels.com/photo/8004630/) |
 | tea-black.jpg | [Pexels 6341404](https://www.pexels.com/photo/6341404/) |
 | tea-green.jpg | [Pexels 37454563](https://www.pexels.com/photo/37454563/) |
