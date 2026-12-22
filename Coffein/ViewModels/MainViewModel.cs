@@ -55,11 +55,7 @@ public partial class MainViewModel : ObservableObject
         (o.KitchenTickets ?? new()).Where(t => !t.Ready).Select(t => new KitchenJob(o, t)));
     public bool HasKitchenJobs => KitchenJobs.Any();
     public bool CanSendKitchen => IsOpenReceipt && SelectedCheck?.HasPendingKitchen == true;
-    public bool CanPrintBill => IsOpenReceipt && SelectedCheck?.HasPendingKitchen == false && (CashSelected || CardSelected);
     public string KitchenStatus => SelectedCheck?.KitchenText ?? "";
-    public string BillStatus => SelectedCheck?.BillPrintedAt != null && SelectedCheck.Payment != Payment
-        ? "Спосіб оплати змінено. Повтори друк." : SelectedCheck?.BillText ?? "";
-    public bool CanPrintReceipt => CanPrintBill || (IsClosedReceipt && (CashSelected || CardSelected));
     public bool CanViewBill => SelectedCheck != null;
     public string BillPayment => CashSelected || CardSelected ? Payment : "Не обрано";
     public bool IsAddingToCheck => addingToCheck != null;
@@ -87,7 +83,7 @@ public partial class MainViewModel : ObservableObject
     public bool CashSelected => Payment == "Готівка";
     public bool CardSelected => Payment == "Картка";
     public bool CanSave => HasItems && !string.IsNullOrEmpty(Employee) && ShiftOpen;
-    public bool CanClose => CanPrintBill && (SelectedCheck?.BillPrintedAt == null || SelectedCheck.Payment == Payment);
+    public bool CanClose => IsOpenReceipt && SelectedCheck?.HasPendingKitchen == false && (CashSelected || CardSelected);
     public IEnumerable<SavedOrder> OpenChecks => Orders.Where(o => o.Status == "Відкрито");
     public bool HasOpenChecks => OpenChecks.Any();
     public string OpenChecksCount => OpenChecks.Count().ToString();
@@ -145,17 +141,13 @@ public partial class MainViewModel : ObservableObject
     partial void OnPaymentChanged(string value)
     {
         OnPropertyChanged(nameof(CashSelected)); OnPropertyChanged(nameof(CardSelected));
-        OnPropertyChanged(nameof(CanClose)); OnPropertyChanged(nameof(CanPrintBill));
-        OnPropertyChanged(nameof(CanPrintReceipt)); OnPropertyChanged(nameof(BillStatus));
-        OnPropertyChanged(nameof(BillPayment));
+        OnPropertyChanged(nameof(CanClose)); OnPropertyChanged(nameof(BillPayment));
     }
     partial void OnSelectedCheckChanged(SavedOrder? value)
     {
         OnPropertyChanged(nameof(CanClose)); OnPropertyChanged(nameof(CanSendKitchen));
-        OnPropertyChanged(nameof(CanPrintBill)); OnPropertyChanged(nameof(KitchenStatus));
-        OnPropertyChanged(nameof(BillStatus)); OnPropertyChanged(nameof(IsOpenReceipt));
-        OnPropertyChanged(nameof(IsClosedReceipt)); OnPropertyChanged(nameof(CanPrintReceipt));
-        OnPropertyChanged(nameof(CanViewBill));
+        OnPropertyChanged(nameof(KitchenStatus)); OnPropertyChanged(nameof(IsOpenReceipt));
+        OnPropertyChanged(nameof(IsClosedReceipt)); OnPropertyChanged(nameof(CanViewBill));
     }
     partial void OnShowClosedChanged(bool value)
     {
@@ -316,7 +308,6 @@ public partial class MainViewModel : ObservableObject
         {
             PendingKitchen = string.IsNullOrWhiteSpace(existing?.PendingKitchen)
                 ? items : existing.PendingKitchen + ", " + items,
-            BillPrintedAt = null,
             ReceiptLines = (existing?.ReceiptLines ?? (existing == null
                 ? new List<string>() : new List<string> { existing.Items }))
                 .Concat(Cart.Select(x => $"{x.OrderText} — {x.Product.Price * x.Quantity} ₴")).ToList()
@@ -468,18 +459,6 @@ public partial class MainViewModel : ObservableObject
             t.Id == job.Ticket.Id ? t with { Ready = true } : t).ToList();
         if (ReplaceOrder(order, order with { KitchenTickets = tickets }))
             Notice = "Замовлення готове.";
-    }
-    [RelayCommand] private void PrintBill()
-    {
-        if (SelectedCheck == null || (!CanPrintBill && !(IsClosedReceipt && (CashSelected || CardSelected)))) return;
-        try
-        {
-            var receipt = SelectedCheck with { Payment = Payment };
-            if (!ReceiptPrinter.Print(receipt)) return;
-            if (ReplaceOrder(SelectedCheck, receipt with { BillPrintedAt = DateTime.Now }))
-                Notice = "Чек передано на принтер.";
-        }
-        catch (Exception) { Notice = "Не вдалося надрукувати чек. Перевір принтер."; }
     }
     [RelayCommand] private void CloseCheck()
     {

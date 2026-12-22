@@ -32,7 +32,6 @@
           <Button Grid.Column="1" Classes="tab" Classes.active="{Binding CardSelected}" Content="Картка"
                   Command="{Binding SelectPaymentCommand}" CommandParameter="Картка"/>
         </Grid>
-        <TextBlock Text="{Binding BillStatus}" Foreground="#A8B8A9" TextWrapping="Wrap"/>
       </StackPanel>
       <Button Classes="primary" HorizontalAlignment="Stretch" Content="Рахунок"
               IsEnabled="{Binding CanViewBill}" Click="OpenReceipt"/>

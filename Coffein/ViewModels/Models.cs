@@ -25,7 +25,7 @@ public partial class CartItem : ObservableObject
 public record SavedOrder(int Table, string Items, int Total, DateTime Created,
     string Waiter = "—", string Payment = "—", string Status = "Закрито",
     DateTime? ClosedAt = null, Guid Id = default, string PendingKitchen = "",
-    List<KitchenTicket>? KitchenTickets = null, DateTime? BillPrintedAt = null,
+    List<KitchenTicket>? KitchenTickets = null,
     List<string>? ReceiptLines = null)
 {
     public string TimeText => (ClosedAt ?? Created).ToString("HH:mm");
@@ -34,7 +34,6 @@ public record SavedOrder(int Table, string Items, int Total, DateTime Created,
     public string PaymentText => Status == "Відкрито" ? "Очікує оплати" : Payment;
     public bool HasPendingKitchen => !string.IsNullOrWhiteSpace(PendingKitchen);
     public string KitchenText => HasPendingKitchen ? "Є позиції для виготовлення" : "Передано на виготовлення";
-    public string BillText => BillPrintedAt.HasValue ? "Чек передано на друк" : "Чек ще не друкували";
     public string ReceiptText => ReceiptLines == null ? Items : string.Join(Environment.NewLine, ReceiptLines);
 }
 
