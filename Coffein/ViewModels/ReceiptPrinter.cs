@@ -3,19 +3,9 @@ using System.Text;
 
 namespace Coffein.ViewModels;
 
-// Друк через системне вікно вибору принтера Windows.
+// Друк на принтері Windows, вибраному за замовчуванням.
 public static class ReceiptPrinter
 {
-    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
-    private struct PrintDialog
-    {
-        public int Size;
-        public IntPtr Owner, DevMode, DevNames, Dc;
-        public uint Flags;
-        public ushort FromPage, ToPage, MinPage, MaxPage, Copies;
-        public IntPtr Instance, CustomData, PrintHook, SetupHook;
-        public IntPtr PrintTemplateName, SetupTemplateName, PrintTemplate, SetupTemplate;
-    }
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
     private struct DocInfo
     {
@@ -26,11 +16,11 @@ public static class ReceiptPrinter
     [StructLayout(LayoutKind.Sequential)]
     private struct Rect { public int Left, Top, Right, Bottom; }
 
-    [DllImport("comdlg32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-    private static extern bool PrintDlgW(ref PrintDialog dialog);
-    [DllImport("comdlg32.dll")]
-    private static extern uint CommDlgExtendedError();
-    [DllImport("gdi32.dll", CharSet = CharSet.Unicode)]
+    [DllImport("winspool.drv", CharSet = CharSet.Unicode, ExactSpelling = true, SetLastError = true)]
+    private static extern bool GetDefaultPrinterW(System.Text.StringBuilder? name, ref uint size);
+    [DllImport("gdi32.dll", CharSet = CharSet.Unicode, ExactSpelling = true, SetLastError = true)]
+    private static extern IntPtr CreateDCW(string driver, string device, string? output, IntPtr initData);
+    [DllImport("gdi32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
     private static extern int StartDocW(IntPtr dc, ref DocInfo info);
     [DllImport("gdi32.dll")] private static extern int StartPage(IntPtr dc);
     [DllImport("gdi32.dll")] private static extern int EndPage(IntPtr dc);
@@ -38,37 +28,36 @@ public static class ReceiptPrinter
     [DllImport("gdi32.dll")] private static extern int AbortDoc(IntPtr dc);
     [DllImport("gdi32.dll")] private static extern bool DeleteDC(IntPtr dc);
     [DllImport("gdi32.dll")] private static extern int GetDeviceCaps(IntPtr dc, int index);
-    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    [DllImport("user32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
     private static extern int DrawTextW(IntPtr dc, string text, int length, ref Rect rect, uint format);
-    [DllImport("kernel32.dll")] private static extern IntPtr GlobalFree(IntPtr memory);
-    [DllImport("gdi32.dll", CharSet = CharSet.Unicode)]
+    [DllImport("gdi32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
     private static extern IntPtr CreateFontW(int height, int width, int escapement, int orientation,
         int weight, uint italic, uint underline, uint strikeOut, uint charSet, uint outputPrecision,
         uint clipPrecision, uint quality, uint pitchAndFamily, string face);
     [DllImport("gdi32.dll")] private static extern IntPtr SelectObject(IntPtr dc, IntPtr obj);
     [DllImport("gdi32.dll")] private static extern bool DeleteObject(IntPtr obj);
 
+    public static string? DefaultPrinterName()
+    {
+        if (!OperatingSystem.IsWindows()) return null;
+        uint size = 0;
+        GetDefaultPrinterW(null, ref size);
+        if (size == 0) return null;
+        var name = new System.Text.StringBuilder((int)size);
+        return GetDefaultPrinterW(name, ref size) ? name.ToString() : null;
+    }
+
     public static bool Print(SavedOrder order)
     {
         if (!OperatingSystem.IsWindows()) throw new PlatformNotSupportedException();
-        var dialog = new PrintDialog
-        {
-            Size = Marshal.SizeOf<PrintDialog>(),
-            Flags = 0x100 | 0x8 | 0x4, // повернути контекст принтера
-            Copies = 1
-        };
+        var printer = DefaultPrinterName() ?? throw new IOException("Default printer unavailable.");
+        var dc = CreateDCW("WINSPOOL", printer, null, IntPtr.Zero);
+        if (dc == IntPtr.Zero) throw new IOException("Printer context unavailable.");
         var started = false;
         var font = IntPtr.Zero;
         var previousFont = IntPtr.Zero;
         try
         {
-            if (!PrintDlgW(ref dialog))
-            {
-                if (CommDlgExtendedError() != 0) throw new IOException("Print dialog failed.");
-                return false;
-            }
-            var dc = dialog.Dc;
-            if (dc == IntPtr.Zero) throw new IOException("Printer context unavailable.");
             var info = new DocInfo { Size = Marshal.SizeOf<DocInfo>(), Name = "Coffein · Чек" };
             if (StartDocW(dc, ref info) <= 0) throw new IOException("StartDoc failed.");
             started = true;
@@ -101,12 +90,10 @@ public static class ReceiptPrinter
         }
         finally
         {
-            if (started && dialog.Dc != IntPtr.Zero) AbortDoc(dialog.Dc);
-            if (previousFont != IntPtr.Zero && dialog.Dc != IntPtr.Zero) SelectObject(dialog.Dc, previousFont);
+            if (started) AbortDoc(dc);
+            if (previousFont != IntPtr.Zero) SelectObject(dc, previousFont);
             if (font != IntPtr.Zero) DeleteObject(font);
-            if (dialog.Dc != IntPtr.Zero) DeleteDC(dialog.Dc);
-            if (dialog.DevMode != IntPtr.Zero) GlobalFree(dialog.DevMode);
-            if (dialog.DevNames != IntPtr.Zero) GlobalFree(dialog.DevNames);
+            DeleteDC(dc);
         }
     }
 }

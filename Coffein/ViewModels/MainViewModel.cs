@@ -60,6 +60,8 @@ public partial class MainViewModel : ObservableObject
     public string BillStatus => SelectedCheck?.BillPrintedAt != null && SelectedCheck.Payment != Payment
         ? "Спосіб оплати змінено. Повтори друк." : SelectedCheck?.BillText ?? "";
     public bool CanPrintReceipt => CanPrintBill || (IsClosedReceipt && (CashSelected || CardSelected));
+    public bool CanViewBill => SelectedCheck != null;
+    public string BillPayment => CashSelected || CardSelected ? Payment : "Не обрано";
     public bool IsAddingToCheck => addingToCheck != null;
     public bool IsLogin => Page == "login";
     public bool IsDashboard => Page == "dashboard";
@@ -145,6 +147,7 @@ public partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(CashSelected)); OnPropertyChanged(nameof(CardSelected));
         OnPropertyChanged(nameof(CanClose)); OnPropertyChanged(nameof(CanPrintBill));
         OnPropertyChanged(nameof(CanPrintReceipt)); OnPropertyChanged(nameof(BillStatus));
+        OnPropertyChanged(nameof(BillPayment));
     }
     partial void OnSelectedCheckChanged(SavedOrder? value)
     {
@@ -152,6 +155,7 @@ public partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(CanPrintBill)); OnPropertyChanged(nameof(KitchenStatus));
         OnPropertyChanged(nameof(BillStatus)); OnPropertyChanged(nameof(IsOpenReceipt));
         OnPropertyChanged(nameof(IsClosedReceipt)); OnPropertyChanged(nameof(CanPrintReceipt));
+        OnPropertyChanged(nameof(CanViewBill));
     }
     partial void OnShowClosedChanged(bool value)
     {
@@ -473,7 +477,7 @@ public partial class MainViewModel : ObservableObject
             var receipt = SelectedCheck with { Payment = Payment };
             if (!ReceiptPrinter.Print(receipt)) return;
             if (ReplaceOrder(SelectedCheck, receipt with { BillPrintedAt = DateTime.Now }))
-                Notice = "Чек передано на друк.";
+                Notice = "Чек передано на принтер.";
         }
         catch (Exception) { Notice = "Не вдалося надрукувати чек. Перевір принтер."; }
     }

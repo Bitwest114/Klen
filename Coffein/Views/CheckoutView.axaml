@@ -34,8 +34,8 @@
         </Grid>
         <TextBlock Text="{Binding BillStatus}" Foreground="#A8B8A9" TextWrapping="Wrap"/>
       </StackPanel>
-      <Button Classes="primary" HorizontalAlignment="Stretch" Content="Друк чека"
-              IsEnabled="{Binding CanPrintReceipt}" Command="{Binding PrintBillCommand}"/>
+      <Button Classes="primary" HorizontalAlignment="Stretch" Content="Рахунок"
+              IsEnabled="{Binding CanViewBill}" Click="OpenReceipt"/>
       <Button Classes="primary" HorizontalAlignment="Stretch" Content="Закрити чек"
               IsVisible="{Binding IsOpenReceipt}" IsEnabled="{Binding CanClose}" Command="{Binding CloseCheckCommand}"/>
     </StackPanel>

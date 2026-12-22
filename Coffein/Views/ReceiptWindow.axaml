@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Coffein.Views.ReceiptWindow" x:CompileBindings="False"
+        Title="Рахунок · Coffein" Width="410" Height="560" MinWidth="340" MinHeight="380"
+        WindowStartupLocation="CenterOwner" Background="#142019">
+  <Grid RowDefinitions="Auto,*,Auto" Margin="18,16">
+    <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+      <TextBlock Text="Рахунок" FontSize="25" FontWeight="Bold" Foreground="#F2E9D7"/>
+      <Button Grid.Column="1" Content="✕" Width="36" Height="36" Background="#293A2F" Foreground="#F2E9D7"
+              Click="CloseReceipt" AutomationProperties.Name="Закрити рахунок"/>
+    </Grid>
+    <ScrollViewer Grid.Row="1">
+      <Border Background="#F6F0E4" CornerRadius="14" Padding="20">
+        <StackPanel Spacing="9">
+          <TextBlock Text="Coffein" FontSize="25" FontWeight="Bold" Foreground="#203A2B" HorizontalAlignment="Center"/>
+          <TextBlock Text="{Binding SelectedCheck.TableText}" FontSize="17" FontWeight="SemiBold" Foreground="#203A2B" HorizontalAlignment="Center"/>
+          <TextBlock Text="{Binding SelectedCheck.TimeText}" FontSize="12" Foreground="#526256" HorizontalAlignment="Center"/>
+          <Border Height="1" Background="#C6C8B9" Margin="0,5"/>
+          <TextBlock Text="{Binding SelectedCheck.ReceiptText}" TextWrapping="Wrap" Foreground="#203A2B" FontSize="16"/>
+          <Border Height="1" Background="#C6C8B9" Margin="0,5"/>
+          <TextBlock Text="{Binding BillPayment, StringFormat='Оплата · {0}'}" Foreground="#203A2B"/>
+          <TextBlock Text="{Binding SelectedCheck.TotalText, StringFormat='Разом · {0}'}" FontSize="23" FontWeight="Bold" Foreground="#203A2B"/>
+        </StackPanel>
+      </Border>
+    </ScrollViewer>
+    <StackPanel Grid.Row="2" Spacing="8" Margin="0,12,0,0">
+      <TextBlock IsVisible="{Binding HasNotice}" Text="{Binding Notice}" TextWrapping="Wrap" Foreground="#F0C879"/>
+      <TextBlock IsVisible="{Binding !CanPrintReceipt}" Text="Для друку обери оплату й передай позиції на виготовлення."
+                 FontSize="12" Foreground="#A8B8A9" TextWrapping="Wrap"/>
+      <TextBlock Name="PrinterLabel" FontSize="12" Foreground="#A8B8A9" TextWrapping="Wrap"/>
+      <Grid ColumnDefinitions="*,*" >
+        <Button Content="Закрити" Background="#293A2F" Foreground="#F2E9D7" HorizontalAlignment="Stretch" Height="44"
+                HorizontalContentAlignment="Center" Margin="0,0,5,0" Click="CloseReceipt"/>
+        <Button Grid.Column="1" Content="Друк" Background="#28543D" Foreground="White" HorizontalAlignment="Stretch" Height="44"
+                HorizontalContentAlignment="Center" IsEnabled="{Binding CanPrintReceipt}" Command="{Binding PrintBillCommand}"/>
+      </Grid>
+    </StackPanel>
+  </Grid>
+</Window>
