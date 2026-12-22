@@ -49,6 +49,7 @@ public partial class MainViewModel : ObservableObject
     public IEnumerable<SavedOrder> OpenChecks => Orders.Where(o => o.Status == "Відкрито");
     public bool HasOpenChecks => OpenChecks.Any();
     public IEnumerable<SavedOrder> TodayOrders => Orders.Where(o => o.Status == "Закрито" && (o.ClosedAt ?? o.Created).Date == DateTime.Today);
+    public bool HasNoTodayOrders => !TodayOrders.Any();
     public string TodayCount => TodayOrders.Count().ToString();
     public string TodayTotal => $"{TodayOrders.Sum(o => o.Total)} ₴";
     public string TodayAverage => $"{(TodayOrders.Any() ? TodayOrders.Average(o => o.Total) : 0):0} ₴";
@@ -101,6 +102,7 @@ public partial class MainViewModel : ObservableObject
     }
     private void RefreshStatistics()
     {
+        OnPropertyChanged(nameof(TodayOrders)); OnPropertyChanged(nameof(HasNoTodayOrders));
         OnPropertyChanged(nameof(TodayCount)); OnPropertyChanged(nameof(TodayTotal));
         OnPropertyChanged(nameof(TodayAverage)); OnPropertyChanged(nameof(TodayCash));
         OnPropertyChanged(nameof(TodayCard)); OnPropertyChanged(nameof(MyTodayCount));
