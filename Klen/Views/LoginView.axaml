@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:Klen.Views"
+             x:Class="Klen.Views.LoginView" x:Name="Root"
+             x:CompileBindings="False">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel MaxWidth="380" Margin="20,32" Spacing="14" VerticalAlignment="Center">
+      <Border Background="#090909" CornerRadius="18" Width="130" Height="130" HorizontalAlignment="Left" ClipToBounds="True">
+        <Image Source="avares://Klen/Assets/Brand/klen-icon.png" Stretch="Uniform"/>
+      </Border>
+      <TextBlock Text="Klen" FontSize="34" FontWeight="Bold"/>
+      <TextBlock Text="Вхід працівника" FontSize="21" FontWeight="SemiBold"/>
+      <TextBlock Text="Введи свій код, щоб приймати замовлення та розраховувати гостей." TextWrapping="Wrap" Foreground="#657467"/>
+      <TextBox Text="{Binding Password, Mode=TwoWay}" PasswordChar="●" PlaceholderText="Код працівника" Height="52" FontSize="18"/>
+      <TextBlock IsVisible="{Binding HasNotice}" Text="{Binding Notice}" Foreground="#A24232" TextWrapping="Wrap"/>
+      <Button Classes="primary" HorizontalAlignment="Stretch" Content="Увійти" Command="{Binding LoginCommand}"/>
+      <TextBlock Text="Навчальні коди · Максим 5555520 · Олена 1234" FontSize="12" Foreground="#657467" TextWrapping="Wrap"/>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

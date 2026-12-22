@@ -1,63 +1,12 @@
 using System.Collections.ObjectModel;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 namespace Klen.ViewModels;
 
-// Один пункт меню. ImageName відповідає назві фото в Assets/Products.
-public record Product(string Name, string Category, int Price, string ImageName)
-{
-    public string PriceText => $"{Price} ₴";
-    public bool HasPhoto => !string.IsNullOrEmpty(ImageName);
-}
-
-public partial class CartItem : ObservableObject
-{
-    public Product Product { get; }
-    [ObservableProperty] private int quantity = 1;
-    public string Name => Product.Name;
-    public string TotalText => $"{Product.Price * Quantity} ₴";
-    public CartItem(Product product) => Product = product;
-    partial void OnQuantityChanged(int value) => OnPropertyChanged(nameof(TotalText));
-}
-
-public record SavedOrder(int Table, string Items, int Total, DateTime Created,
-    string Waiter = "—", string Payment = "—", string Status = "Закрито",
-    DateTime? ClosedAt = null, Guid Id = default)
-{
-    public string TimeText => (ClosedAt ?? Created).ToString("HH:mm");
-    public string TableText => Table == 0 ? "З собою" : $"Столик {Table:00}";
-    public string TotalText => $"{Total} ₴";
-    public string PaymentText => Status == "Відкрито" ? "Очікує оплати" : Payment;
-}
-
-[JsonSourceGenerationOptions(WriteIndented = true)]
-[JsonSerializable(typeof(List<SavedOrder>))]
-internal partial class OrderJsonContext : JsonSerializerContext;
-
 public partial class MainViewModel : ObservableObject
 {
-    private readonly List<Product> menu = new()
-    {
-        // Ціни кави з меню Klen.
-        new("Еспресо", "Кава", 50, "espresso"),
-        new("Допіо", "Кава", 60, "doppio"),
-        new("Американо", "Кава", 50, "americano"),
-        new("Американо з молоком", "Кава", 55, ""),
-        new("Капучино", "Кава", 70, "cappuccino"),
-        new("Раф", "Кава", 75, "raf"),
-        new("Флет вайт", "Кава", 75, "flat-white"),
-        new("Лате", "Кава", 70, "latte"),
-        new("Айс-лате", "Кава", 70, "iced-latte"),
-        new("Бамблбі", "Кава", 70, ""),
-        new("Глясе", "Кава", 80, "glace"),
-        new("М'ятний чай", "Чай", 65, "mint-tea"),
-        new("Чорний чай", "Чай", 60, "black-tea"),
-        new("Чизкейк", "Десерти", 110, "cheesecake"),
-        new("Брауні", "Десерти", 95, "brownie")
-    };
     public ObservableCollection<Product> Products { get; } = new();
     public ObservableCollection<CartItem> Cart { get; } = new();
     public ObservableCollection<SavedOrder> Orders { get; } = new();
@@ -209,7 +158,7 @@ public partial class MainViewModel : ObservableObject
     {
         Products.Clear();
         var query = (SearchText ?? "").Trim().Replace("'", "").Replace("’", "");
-        foreach (var product in menu.Where(p => query.Length > 0
+        foreach (var product in MenuData.Items.Where(p => query.Length > 0
             ? p.Name.Replace("'", "").Replace("’", "").Contains(query, StringComparison.CurrentCultureIgnoreCase)
             : p.Category == Category))
             Products.Add(product);

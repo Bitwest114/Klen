@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:Klen.Views"
+             x:Class="Klen.Views.ChecksView" x:Name="Root"
+             x:CompileBindings="False">
+  <Grid RowDefinitions="Auto,*" Margin="18,16" MaxWidth="760">
+    <Grid ColumnDefinitions="44,*,Auto" Margin="0,0,0,18">
+      <Button Content="‹" FontSize="29" Background="#E9E5DA" Width="44" Height="44" Command="{Binding BackCommand}"/>
+      <TextBlock Grid.Column="1" Text="Відкриті чеки" FontSize="24" FontWeight="Bold" VerticalAlignment="Center" Margin="12,0,0,0"/>
+      <Button Grid.Column="2" Content="Історія" Background="#E9E5DA" Padding="12,8" Command="{Binding OpenHistoryCommand}"/>
+    </Grid>
+    <ScrollViewer Grid.Row="1">
+      <StackPanel Spacing="10">
+        <TextBlock IsVisible="{Binding HasNotice}" Text="{Binding Notice}" Foreground="#426A4E" TextWrapping="Wrap"/>
+        <TextBlock IsVisible="{Binding !HasOpenChecks}" Text="Відкритих чеків немає." Foreground="#657467"/>
+        <ItemsControl ItemsSource="{Binding OpenChecks}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Button Classes="primary" Height="64" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                      Padding="14,10" Margin="0,0,0,8" Command="{Binding #Root.DataContext.OpenCheckCommand}" CommandParameter="{Binding}">
+                <Grid ColumnDefinitions="*,Auto">
+                  <StackPanel Spacing="2">
+                    <TextBlock Text="{Binding TableText}" Foreground="White" FontSize="18" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding TimeText}" Foreground="#D3E1CF" FontSize="12"/>
+                  </StackPanel>
+                  <TextBlock Grid.Column="1" Text="{Binding TotalText}" Foreground="White" FontSize="18" VerticalAlignment="Center"/>
+                </Grid>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

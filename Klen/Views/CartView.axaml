@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:Klen.Views"
+             x:Class="Klen.Views.CartView" x:Name="Root"
+             x:CompileBindings="False">
+  <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="18,16">
+    <Grid ColumnDefinitions="44,*" Margin="0,0,0,20">
+      <Button Content="‹" FontSize="29" Background="#E9E5DA" Width="44" Height="44" Command="{Binding BackCommand}"/>
+      <TextBlock Grid.Column="1" Text="Кошик" FontSize="26" FontWeight="Bold" VerticalAlignment="Center" Margin="12,0,0,0"/>
+    </Grid>
+    <Border Grid.Row="1" Background="#DCE8D8" CornerRadius="16" Padding="14" Margin="0,0,0,12">
+      <TextBlock Text="{Binding TableText}" FontWeight="SemiBold"/>
+    </Border>
+    <ScrollViewer Grid.Row="2">
+      <StackPanel Spacing="8">
+        <TextBlock IsVisible="{Binding IsEmpty}" Text="Кошик порожній. Додай позиції з меню." TextWrapping="Wrap" Foreground="#657467"/>
+        <ItemsControl ItemsSource="{Binding Cart}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border Classes="card" Margin="0,0,0,8" Padding="14">
+                <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+                  <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="Bold"/>
+                  <TextBlock Grid.Column="1" Text="{Binding TotalText}" FontSize="16" FontWeight="SemiBold"/>
+                  <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="10" Margin="0,9,0,0">
+                    <Button Content="−" Background="#E9E5DA" Width="38" Height="36" Command="{Binding #Root.DataContext.RemoveCommand}" CommandParameter="{Binding}"/>
+                    <TextBlock Text="{Binding Quantity}" VerticalAlignment="Center" FontWeight="Bold"/>
+                    <Button Content="+" Background="#E9E5DA" Width="38" Height="36" Command="{Binding #Root.DataContext.AddItemCommand}" CommandParameter="{Binding}"/>
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+    <StackPanel Grid.Row="3" Spacing="10" Margin="0,10,0,0">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Text="Разом" FontSize="19" FontWeight="Bold"/>
+        <TextBlock Grid.Column="1" Text="{Binding TotalText}" FontSize="19" FontWeight="Bold"/>
+      </Grid>
+      <TextBlock IsVisible="{Binding HasNotice}" Text="{Binding Notice}" TextWrapping="Wrap"/>
+      <Button Classes="primary" HorizontalAlignment="Stretch" Content="Зберегти відкритий чек" IsEnabled="{Binding CanSave}" Command="{Binding SaveOrderCommand}"/>
+      <Button HorizontalAlignment="Stretch" Background="#E9E5DA" Height="42" Content="Очистити кошик" IsEnabled="{Binding HasItems}" Command="{Binding ClearCartCommand}"/>
+    </StackPanel>
+  </Grid>
+</UserControl>
