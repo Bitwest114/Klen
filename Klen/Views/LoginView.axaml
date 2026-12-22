@@ -3,14 +3,14 @@
              x:Class="Klen.Views.LoginView" x:CompileBindings="False">
   <ScrollViewer VerticalScrollBarVisibility="Auto">
     <Border MaxWidth="440" Margin="20,28" VerticalAlignment="Center" CornerRadius="28"
-            Background="#FFFCF5" BorderBrush="#DFD4BE" BorderThickness="1"
+            Background="#1E2C23" BorderBrush="#354A3B" BorderThickness="1"
             BoxShadow="0 8 26 0 #24162D20" ClipToBounds="True">
       <StackPanel Spacing="0">
         <Border Padding="24" CornerRadius="27,27,0,0">
           <Border.Background>
             <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
-              <GradientStop Color="#143C30" Offset="0"/>
-              <GradientStop Color="#29654B" Offset="1"/>
+              <GradientStop Color="#142A20" Offset="0"/>
+              <GradientStop Color="#28533B" Offset="1"/>
             </LinearGradientBrush>
           </Border.Background>
           <Grid ColumnDefinitions="76,*">
@@ -26,11 +26,11 @@
         <StackPanel Margin="24" Spacing="12">
           <TextBlock Text="Вхід працівника" FontSize="24" FontWeight="Bold"/>
           <TextBlock Text="Введи свій код, щоб приймати замовлення та розраховувати гостей."
-                     TextWrapping="Wrap" Foreground="#657467"/>
+                     TextWrapping="Wrap" Foreground="#A8B8A9"/>
           <TextBox Text="{Binding Password, Mode=TwoWay}" PasswordChar="●" PlaceholderText="Код працівника" Height="52" FontSize="18"/>
-          <TextBlock IsVisible="{Binding HasNotice}" Text="{Binding Notice}" Foreground="#A24232" TextWrapping="Wrap"/>
+          <TextBlock IsVisible="{Binding HasNotice}" Text="{Binding Notice}" Foreground="#FFA58D" TextWrapping="Wrap"/>
           <Button Classes="primary" HorizontalAlignment="Stretch" Content="Увійти" Command="{Binding LoginCommand}"/>
-          <TextBlock Text="Навчальні коди · Максим 5555520 · Олена 1234" FontSize="12" Foreground="#657467" TextWrapping="Wrap"/>
+          <TextBlock Text="Навчальні коди · Максим 5555520 · Олена 1234" FontSize="12" Foreground="#A8B8A9" TextWrapping="Wrap"/>
         </StackPanel>
       </StackPanel>
     </Border>

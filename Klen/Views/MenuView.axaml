@@ -10,30 +10,36 @@
         <Image Source="avares://Klen/Assets/Brand/klen-icon.png" Stretch="Uniform"/>
       </Border>
       <StackPanel Grid.Column="1" Margin="11,0,0,0" VerticalAlignment="Center" Spacing="1">
-        <TextBlock Text="Klen" FontSize="21" FontWeight="Bold" LetterSpacing="-.7"/>
-        <TextBlock Text="{Binding Employee}" FontSize="12" Foreground="#657467" TextTrimming="CharacterEllipsis"/>
+        <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+          <TextBlock Text="Klen" FontSize="23" FontWeight="Bold" LetterSpacing="-.7"/>
+          <Border Background="#293A2F" BorderBrush="#4E5D42" BorderThickness="1" CornerRadius="6" Padding="6,2" VerticalAlignment="Center">
+            <TextBlock Text="POS" Classes="eyebrow" Foreground="#D6B36D"/>
+          </Border>
+        </StackPanel>
+        <TextBlock Text="{Binding Employee}" FontSize="12" Foreground="#A8B8A9" TextTrimming="CharacterEllipsis"/>
       </StackPanel>
-      <Button Grid.Column="2" Command="{Binding OpenChecksPageCommand}" Background="#E9E5DA" Width="42" Height="44" Padding="0"
+      <Button Grid.Column="2" Command="{Binding OpenChecksPageCommand}" Background="#293A2F" Width="42" Height="44" Padding="0"
               AutomationProperties.Name="Відкриті чеки" ToolTip.Tip="Відкриті чеки">
         <Path Data="M5,3 L19,3 L19,21 L16,19 L13,21 L10,19 L7,21 L5,19 Z M8,8 L16,8 M8,12 L16,12"
-              Stroke="#244B3E" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Width="21" Height="21" Stretch="Uniform"/>
+              Stroke="#D6B36D" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Width="21" Height="21" Stretch="Uniform"/>
       </Button>
-      <Button Grid.Column="3" Command="{Binding OpenStatsCommand}" Background="#E9E5DA" Width="42" Height="44" Padding="0"
+      <Button Grid.Column="3" Command="{Binding OpenStatsCommand}" Background="#293A2F" Width="42" Height="44" Padding="0"
               AutomationProperties.Name="Статистика" ToolTip.Tip="Статистика">
         <Path Data="M4,20 L20,20 M7,17 L7,11 M12,17 L12,5 M17,17 L17,8"
-              Stroke="#244B3E" StrokeThickness="2" StrokeLineCap="Round" Width="21" Height="21" Stretch="Uniform"/>
+              Stroke="#D6B36D" StrokeThickness="2" StrokeLineCap="Round" Width="21" Height="21" Stretch="Uniform"/>
       </Button>
-      <Button Grid.Column="4" Command="{Binding LogoutCommand}" Background="#E9E5DA" Width="42" Height="44" Padding="0"
+      <Button Grid.Column="4" Command="{Binding LogoutCommand}" Background="#293A2F" Width="42" Height="44" Padding="0"
               AutomationProperties.Name="Вийти" ToolTip.Tip="Вийти">
         <Path Data="M11,4 L5,4 L5,20 L11,20 M10,12 L21,12 M17,8 L21,12 L17,16"
-              Stroke="#244B3E" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Width="21" Height="21" Stretch="Uniform"/>
+              Stroke="#D6B36D" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Width="21" Height="21" Stretch="Uniform"/>
       </Button>
     </Grid>
-    <Border Grid.Row="1" CornerRadius="23" ClipToBounds="True" Padding="20,17" Margin="0,0,0,19">
+    <Border Grid.Row="1" CornerRadius="23" ClipToBounds="True" Padding="20,17" Margin="0,0,0,19"
+            BorderBrush="#476448" BorderThickness="1">
       <Border.Background>
         <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
-          <GradientStop Color="#143C30" Offset="0"/>
-          <GradientStop Color="#29654B" Offset="1"/>
+          <GradientStop Color="#142A20" Offset="0"/>
+          <GradientStop Color="#28533B" Offset="1"/>
         </LinearGradientBrush>
       </Border.Background>
       <Grid ColumnDefinitions="*,Auto">
@@ -41,11 +47,15 @@
               Width="112" Height="92" Margin="0,0,100,0" Stretch="Uniform" Opacity=".20"
               IsHitTestVisible="False" Fill="#F0C46F"
               Data="M50,0 L61,25 L72,17 L68,42 L86,30 L100,32 L91,52 L100,58 L78,77 L55,77 L54,95 L47,95 L47,77 L22,77 L0,58 L9,52 L0,32 L14,30 L32,42 L28,17 L39,25 Z"/>
+        <Path Grid.ColumnSpan="2" HorizontalAlignment="Right" VerticalAlignment="Center"
+              Width="112" Height="92" Margin="0,0,100,0" Stretch="Uniform" Opacity=".40"
+              IsHitTestVisible="False" Stroke="#F0C46F" StrokeThickness="1.4"
+              Data="M50,9 L50,77 M50,54 L32,35 M50,54 L68,35 M50,68 L19,49 M50,68 L81,49"/>
         <StackPanel Spacing="3">
           <TextBlock Classes="eyebrow" Text="●  ПОТОЧНЕ ЗАМОВЛЕННЯ" Foreground="#F0C879"/>
           <TextBlock Text="{Binding TableText}" FontSize="29" FontWeight="Bold" Foreground="#FFFFFF"/>
         </StackPanel>
-        <Button Grid.Column="1" Command="{Binding OpenTablesCommand}" Background="#396252" Foreground="#FFFFFF"
+        <Button Grid.Column="1" Command="{Binding OpenTablesCommand}" Background="#345841" Foreground="#FFFFFF"
                 Padding="13,9" VerticalAlignment="Center" Content="Змінити"/>
       </Grid>
     </Border>
@@ -57,15 +67,15 @@
     <StackPanel Grid.Row="3" Spacing="5" Margin="0,0,0,10">
       <Grid ColumnDefinitions="*,Auto">
         <TextBlock Text="Меню" FontSize="23" FontWeight="Bold" LetterSpacing="-.7"/>
-        <TextBlock Grid.Column="1" Text="Оберіть позицію" FontSize="12" Foreground="#657467" VerticalAlignment="Center"/>
+        <TextBlock Grid.Column="1" Text="Оберіть позицію" FontSize="12" Foreground="#A8B8A9" VerticalAlignment="Center"/>
       </Grid>
       <Grid ColumnDefinitions="*,Auto">
         <TextBox Text="{Binding SearchText, Mode=TwoWay}" PlaceholderText="Пошук у меню" Height="46" FontSize="16"/>
-        <Button Grid.Column="1" IsVisible="{Binding HasSearch}" Content="Очистити" Background="#E9E5DA"
+        <Button Grid.Column="1" IsVisible="{Binding HasSearch}" Content="Очистити" Background="#293A2F"
                 Padding="10,0" Margin="6,0,0,0" Command="{Binding ClearSearchCommand}"/>
       </Grid>
-      <TextBlock IsVisible="{Binding NoResults}" Text="Нічого не знайдено." Foreground="#657467"/>
-      <Border IsVisible="{Binding HasNotice}" Background="#DCEBD8" CornerRadius="10" Padding="10">
+      <TextBlock IsVisible="{Binding NoResults}" Text="Нічого не знайдено." Foreground="#A8B8A9"/>
+      <Border IsVisible="{Binding HasNotice}" Background="#283D30" CornerRadius="10" Padding="10">
         <TextBlock Text="{Binding Notice}" FontSize="13" TextWrapping="Wrap"/>
       </Border>
     </StackPanel>
@@ -78,15 +88,15 @@
           <DataTemplate>
             <Border Classes="card" Margin="0,0,7,9">
               <Grid RowDefinitions="120,*,46">
-                <Border Background="#EFE6D5" CornerRadius="15" ClipToBounds="True">
+                <Border Background="#29392D" CornerRadius="15" ClipToBounds="True">
                   <views:ProductArt/>
                 </Border>
                 <TextBlock Grid.Row="1" Text="{Binding Name}" FontSize="17" FontWeight="Bold" Margin="2,9,0,4" VerticalAlignment="Top" TextTrimming="CharacterEllipsis"/>
                 <Grid Grid.Row="2" ColumnDefinitions="*,Auto" VerticalAlignment="Center">
-                  <TextBlock Text="{Binding PriceText}" FontSize="16" FontWeight="SemiBold" Foreground="#536759" VerticalAlignment="Center" Margin="2,0,0,0"/>
+                  <TextBlock Text="{Binding PriceText}" FontSize="16" FontWeight="SemiBold" Foreground="#E0B970" VerticalAlignment="Center" Margin="2,0,0,0"/>
                   <Button Grid.Column="1" Classes="add" Command="{Binding #Root.DataContext.AddCommand}" CommandParameter="{Binding}" AutomationProperties.Name="Додати до кошика">
                     <Path Data="M8,1 L8,15 M1,8 L15,8" Width="16" Height="16" Stretch="Uniform"
-                          Stroke="White" StrokeThickness="2" StrokeLineCap="Round"/>
+                          Stroke="#17241B" StrokeThickness="2" StrokeLineCap="Round"/>
                   </Button>
                 </Grid>
               </Grid>

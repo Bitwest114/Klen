@@ -4,6 +4,6 @@
         x:Class="Klen.Views.MainWindow" Title="Klen"
         Icon="avares://Klen/Assets/Brand/klen.ico"
         Width="1100" Height="760" MinWidth="360" MinHeight="540"
-        Background="#F4EFE4">
+        Background="#111B16">
   <views:MainView/>
 </Window>

@@ -6,7 +6,7 @@
   <ScrollViewer>
     <StackPanel MaxWidth="480" Margin="18,16" Spacing="14">
       <Grid ColumnDefinitions="44,*">
-        <Button Content="‹" FontSize="29" Background="#E9E5DA" Width="44" Height="44" Command="{Binding CancelCheckoutCommand}"/>
+        <Button Content="‹" FontSize="29" Background="#293A2F" Width="44" Height="44" Command="{Binding CancelCheckoutCommand}"/>
         <TextBlock Grid.Column="1" Text="Розрахунок" FontSize="25" FontWeight="Bold" VerticalAlignment="Center" Margin="12,0,0,0"/>
       </Grid>
       <Border Classes="card" Padding="16">
@@ -23,7 +23,7 @@
         <Button Grid.Column="1" Classes="tab" Classes.active="{Binding CardSelected}" Content="Картка"
                 Command="{Binding SelectPaymentCommand}" CommandParameter="Картка"/>
       </Grid>
-      <TextBlock IsVisible="{Binding HasNotice}" Text="{Binding Notice}" Foreground="#A24232" TextWrapping="Wrap"/>
+      <TextBlock IsVisible="{Binding HasNotice}" Text="{Binding Notice}" Foreground="#FFA58D" TextWrapping="Wrap"/>
       <Button Classes="primary" HorizontalAlignment="Stretch" Content="Закрити чек" IsEnabled="{Binding CanClose}" Command="{Binding CloseCheckCommand}"/>
     </StackPanel>
   </ScrollViewer>

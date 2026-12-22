@@ -5,12 +5,12 @@
              x:CompileBindings="False">
   <Grid RowDefinitions="Auto,*" Margin="18,16">
     <Grid ColumnDefinitions="44,*" Margin="0,0,0,18">
-      <Button Content="‹" FontSize="29" Background="#E9E5DA" Width="44" Height="44" Command="{Binding BackCommand}"/>
+      <Button Content="‹" FontSize="29" Background="#293A2F" Width="44" Height="44" Command="{Binding BackCommand}"/>
       <TextBlock Grid.Column="1" Text="Історія" FontSize="26" FontWeight="Bold" VerticalAlignment="Center" Margin="12,0,0,0"/>
     </Grid>
     <ScrollViewer Grid.Row="1">
       <StackPanel Spacing="9">
-        <TextBlock IsVisible="{Binding !HasOrders}" Text="Збережених замовлень ще немає." Foreground="#657467"/>
+        <TextBlock IsVisible="{Binding !HasOrders}" Text="Збережених замовлень ще немає." Foreground="#A8B8A9"/>
         <ItemsControl ItemsSource="{Binding Orders}">
           <ItemsControl.ItemTemplate>
             <DataTemplate>
@@ -20,9 +20,9 @@
                   <TextBlock Text="{Binding Items}" TextWrapping="Wrap"/>
                   <TextBlock Text="{Binding Total, StringFormat='Разом {0} ₴'}" FontWeight="SemiBold"/>
                   <TextBlock Text="{Binding Status}" FontSize="13"/>
-                  <TextBlock Text="{Binding PaymentText}" FontSize="13" Foreground="#657467"/>
-                  <TextBlock Text="{Binding Waiter}" FontSize="13" Foreground="#657467"/>
-                  <TextBlock Text="{Binding Created, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" FontSize="12" Foreground="#657467"/>
+                  <TextBlock Text="{Binding PaymentText}" FontSize="13" Foreground="#A8B8A9"/>
+                  <TextBlock Text="{Binding Waiter}" FontSize="13" Foreground="#A8B8A9"/>
+                  <TextBlock Text="{Binding Created, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" FontSize="12" Foreground="#A8B8A9"/>
                 </StackPanel>
               </Border>
             </DataTemplate>
