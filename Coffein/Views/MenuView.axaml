@@ -44,13 +44,9 @@
       </Border.Background>
       <Grid ColumnDefinitions="*,Auto">
         <Path Grid.ColumnSpan="2" HorizontalAlignment="Right" VerticalAlignment="Center"
-              Width="112" Height="92" Margin="0,0,100,0" Stretch="Uniform" Opacity=".20"
-              IsHitTestVisible="False" Fill="#F0C46F"
-              Data="M50,0 L61,25 L72,17 L68,42 L86,30 L100,32 L91,52 L100,58 L78,77 L55,77 L54,95 L47,95 L47,77 L22,77 L0,58 L9,52 L0,32 L14,30 L32,42 L28,17 L39,25 Z"/>
-        <Path Grid.ColumnSpan="2" HorizontalAlignment="Right" VerticalAlignment="Center"
-              Width="112" Height="92" Margin="0,0,100,0" Stretch="Uniform" Opacity=".40"
-              IsHitTestVisible="False" Stroke="#F0C46F" StrokeThickness="1.4"
-              Data="M50,9 L50,77 M50,54 L32,35 M50,54 L68,35 M50,68 L19,49 M50,68 L81,49"/>
+              Width="112" Height="92" Margin="0,0,100,0" Stretch="Uniform" Opacity=".32"
+              IsHitTestVisible="False" Stroke="#F0C46F" StrokeThickness="2.5"
+              Data="M70,5 C90,1 98,17 91,34 C84,52 67,59 56,49 C43,39 53,11 70,5 Z M79,10 C63,22 75,33 59,46 M31,38 C45,28 60,38 60,56 C60,76 47,91 31,86 C14,81 12,53 31,38 Z M39,40 C28,55 44,67 37,82"/>
         <StackPanel Spacing="3">
           <TextBlock Classes="eyebrow" Text="●  ПОТОЧНЕ ЗАМОВЛЕННЯ" Foreground="#F0C879"/>
           <TextBlock Text="{Binding TableText}" FontSize="29" FontWeight="Bold" Foreground="#FFFFFF"/>
