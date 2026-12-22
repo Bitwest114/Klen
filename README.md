@@ -1,6 +1,6 @@
 # Villa Klen POS
 
-Навчальний сенсорний термінал для кафе. Спільний інтерфейс на C# та Avalonia працює на ПК і Android.
+Навчальний сенсорний термінал для кафе. Спільний інтерфейс на C# та Avalonia працює на ПК та у браузері.
 
 ## Робота з чеками
 
@@ -17,7 +17,6 @@
 
 - `VillaKlen` містить спільні екрани та логіку.
 - Для ПК вибери `VillaKlen.Desktop` як Startup Project і натисни F5.
-- Для Android вибери `VillaKlen.Android`, телефон або емулятор і натисни F5. Потрібні .NET for Android та Android SDK.
 - `VillaKlen.Browser` запускається командою `dotnet run --project VillaKlen.Browser` після встановлення workload `wasm-tools`.
 
 ## Межі навчальної версії
