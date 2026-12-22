@@ -41,6 +41,7 @@ public partial class MainViewModel : ObservableObject
         && (o.ClosedAt ?? o.Created) >= CurrentShift.StartedAt
         && (CurrentShift.ClosedAt == null || (o.ClosedAt ?? o.Created) <= CurrentShift.ClosedAt));
     public string ShiftTotal => $"{(ShiftOpen ? ShiftOrders.Sum(o => o.Total) : CurrentShift.Total)} ₴";
+    public string DashboardShiftTotal => ShiftOpen ? ShiftTotal : "0 ₴";
     public string ShiftCount => (ShiftOpen ? ShiftOrders.Count() : CurrentShift.Count).ToString();
     public string ShiftCash => $"{(ShiftOpen ? ShiftOrders.Where(o => o.Payment == "Готівка").Sum(o => o.Total) : CurrentShift.Cash)} ₴";
     public string ShiftCard => $"{(ShiftOpen ? ShiftOrders.Where(o => o.Payment == "Картка").Sum(o => o.Total) : CurrentShift.Card)} ₴";
@@ -161,7 +162,8 @@ public partial class MainViewModel : ObservableObject
     {
         OnPropertyChanged(nameof(CurrentShift)); OnPropertyChanged(nameof(ShiftOpen));
         OnPropertyChanged(nameof(ShiftStatus)); OnPropertyChanged(nameof(ShiftStarted));
-        OnPropertyChanged(nameof(ShiftTotal)); OnPropertyChanged(nameof(ShiftCount));
+        OnPropertyChanged(nameof(ShiftTotal)); OnPropertyChanged(nameof(DashboardShiftTotal));
+        OnPropertyChanged(nameof(ShiftCount));
         OnPropertyChanged(nameof(ShiftCash)); OnPropertyChanged(nameof(ShiftCard));
         OnPropertyChanged(nameof(CanCloseShift)); OnPropertyChanged(nameof(CanSave));
     }

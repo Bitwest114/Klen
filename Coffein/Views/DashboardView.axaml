@@ -37,9 +37,9 @@
       <Grid ColumnDefinitions="*,*" >
         <Border Classes="card" Padding="16" Margin="0,0,6,0">
           <StackPanel Spacing="5">
-            <TextBlock Classes="eyebrow" Text="СЬОГОДНІ" Foreground="#D6B36D"/>
-            <TextBlock Text="{Binding TodayTotal}" FontSize="26" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
-            <TextBlock Text="Виручка" FontSize="13" Foreground="#A8B8A9"/>
+            <TextBlock Classes="eyebrow" Text="ВИРУЧКА ЗМІНИ" Foreground="#D6B36D"/>
+            <TextBlock Text="{Binding DashboardShiftTotal}" FontSize="26" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Text="{Binding ShiftStatus}" FontSize="13" Foreground="#A8B8A9"/>
           </StackPanel>
         </Border>
         <Border Grid.Column="1" Classes="card" Padding="16" Margin="6,0,0,0">
