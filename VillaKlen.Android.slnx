@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="VillaKlen.Android/VillaKlen.Android.csproj" />
+  <Project Path="VillaKlen/VillaKlen.csproj" />
+</Solution>
