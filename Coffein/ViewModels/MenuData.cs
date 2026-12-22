@@ -16,9 +16,24 @@ public static class MenuData
         new("Айс-лате", "Кава", 70, "coffee-iced-latte"),
         new("Бамблбі", "Кава", 70, "coffee-bumblebee"),
         new("Глясе", "Кава", 80, "coffee-glace"),
-        new("М'ятний чай", "Чай", 65, "mint-tea"),
-        new("Чорний чай", "Чай", 60, ""),
-        new("Чизкейк", "Десерти", 110, "cheesecake"),
-        new("Брауні", "Десерти", 95, "brownie")
+        // Ціни чаю та десертів — навчальні приклади.
+        new("Чорний чай", "Чай", 60, "tea-black"),
+        new("Зелений чай", "Чай", 60, "tea-green"),
+        new("М’ятний чай", "Чай", 65, "tea-mint"),
+        new("Ромашковий чай", "Чай", 65, "tea-chamomile"),
+        new("Жасминовий чай", "Чай", 70, "tea-jasmine"),
+        new("Каркаде", "Чай", 65, "tea-hibiscus"),
+        new("Імбирний з лемонграсом", "Чай", 75, "tea-ginger"),
+        new("Чай з лимоном", "Чай", 70, "tea-lemon"),
+        new("Чизкейк", "Десерти", 110, "dessert-cheesecake"),
+        new("Брауні", "Десерти", 95, "dessert-brownie"),
+        new("Тірамісу", "Десерти", 125, "dessert-tiramisu"),
+        new("Шоколадний фондан", "Десерти", 120, "dessert-lava"),
+        new("Морквяний торт", "Десерти", 105, "dessert-carrot"),
+        new("Червоний оксамит", "Десерти", 115, "dessert-red-velvet"),
+        new("Полуничний торт", "Десерти", 115, "dessert-strawberry"),
+        new("Круасан", "Десерти", 70, "dessert-croissant"),
+        new("Бельгійські вафлі", "Десерти", 110, "dessert-waffles"),
+        new("Печиво з шоколадом", "Десерти", 55, "dessert-cookie"),
     };
 }
