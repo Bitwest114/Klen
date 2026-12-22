@@ -19,6 +19,7 @@
       </Border>
       <Button Classes="primary" Content="Зміна" Command="{Binding OpenAdminShiftCommand}"/>
       <Button Classes="primary" Content="Ціни меню" Command="{Binding OpenAdminPricesCommand}"/>
+      <Button Classes="primary" Content="Звіти змін" Command="{Binding OpenAdminReportsCommand}"/>
       <Button Classes="tab" Content="Статистика" Command="{Binding OpenStatsCommand}"/>
     </StackPanel>
   </ScrollViewer>

@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Coffein.Views.AdminReportsView" x:Name="Root" x:CompileBindings="False">
+  <Grid RowDefinitions="Auto,*" Margin="18,16" MaxWidth="800">
+    <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,14">
+      <Button Content="‹ Назад" Background="#293A2F" Height="44" Padding="12,0" Command="{Binding BackCommand}"/>
+      <TextBlock Grid.Column="1" Text="Звіти змін" FontSize="25" FontWeight="Bold" Margin="12,0,0,0" VerticalAlignment="Center"/>
+    </Grid>
+    <ScrollViewer Grid.Row="1">
+      <StackPanel Spacing="13">
+        <Grid ColumnDefinitions="44,*,44">
+          <Button Content="‹" FontSize="25" Background="#293A2F" Height="44" Command="{Binding PreviousReportDayCommand}"/>
+          <TextBlock Grid.Column="1" Text="{Binding ReportDateText}" FontSize="20" FontWeight="Bold"
+                     HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          <Button Grid.Column="2" Content="›" FontSize="25" Background="#293A2F" Height="44"
+                  IsEnabled="{Binding CanNextReportDay}" Command="{Binding NextReportDayCommand}"/>
+        </Grid>
+        <Button Classes="tab" Content="Сьогодні" Command="{Binding TodayReportCommand}"/>
+        <Border Background="#28543D" CornerRadius="22" Padding="20">
+          <StackPanel Spacing="6">
+            <TextBlock Classes="eyebrow" Text="ПІДСУМОК ДНЯ" Foreground="#F0C879"/>
+            <TextBlock Text="{Binding ReportDayTotal}" FontSize="32" FontWeight="Bold" Foreground="White"/>
+            <TextBlock Text="{Binding ReportDayCount, StringFormat='Закритих чеків · {0}'}" Foreground="White"/>
+            <Grid ColumnDefinitions="*,*">
+              <TextBlock Text="{Binding ReportDayCash, StringFormat='Готівка · {0}'}" Foreground="White" TextWrapping="Wrap"/>
+              <TextBlock Grid.Column="1" Text="{Binding ReportDayCard, StringFormat='Картка · {0}'}" Foreground="White" TextWrapping="Wrap"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+        <TextBlock Text="Закриті зміни" FontSize="21" FontWeight="Bold"/>
+        <TextBlock IsVisible="{Binding !HasShiftReports}" Text="За цей день немає закритих змін." Foreground="#A8B8A9"/>
+        <ItemsControl ItemsSource="{Binding ShiftReports}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border Classes="card" Padding="16" Margin="0,0,0,9">
+                <StackPanel Spacing="5">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="{Binding NumberText}" FontSize="19" FontWeight="Bold" Foreground="#F0C879"/>
+                    <TextBlock Grid.Column="1" Text="{Binding TotalText}" FontSize="19" FontWeight="Bold"/>
+                  </Grid>
+                  <TextBlock Text="{Binding PeriodText}" Foreground="#A8B8A9" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding CountText}"/>
+                  <TextBlock Text="{Binding PaymentText}" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding ClosedByText}" FontSize="12" Foreground="#A8B8A9"/>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

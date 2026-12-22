@@ -10,6 +10,7 @@
       <Border Classes="card" Padding="18">
         <StackPanel Spacing="6">
           <TextBlock Text="{Binding ShiftStatus}" FontSize="21" FontWeight="Bold" Foreground="#F0C879"/>
+          <TextBlock Text="{Binding ShiftReportNumber}" Foreground="#A8B8A9"/>
           <TextBlock Text="{Binding ShiftStarted, StringFormat='Початок · {0}'}" Foreground="#A8B8A9"/>
           <TextBlock Text="{Binding ShiftCount, StringFormat='Закритих чеків · {0}'}"/>
           <TextBlock Text="{Binding ShiftCash, StringFormat='Готівка · {0}'}"/>

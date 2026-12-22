@@ -31,6 +31,22 @@ public partial class MainViewModel : ObservableObject
     public bool IsAdminPage => Page == "admin";
     public bool IsAdminPrices => Page == "admin-prices";
     public bool IsAdminShift => Page == "admin-shift";
+    public bool IsAdminReports => Page == "admin-reports";
+    [ObservableProperty] private DateTime reportDate = DateTime.Today;
+    public string ReportDateText => ReportDate.ToString("dd.MM.yyyy");
+    public bool CanNextReportDay => ReportDate.Date < DateTime.Today;
+    private IEnumerable<SavedOrder> ReportDayOrders => Orders.Where(o => o.Status == "Закрито"
+        && (o.ClosedAt ?? o.Created).Date == ReportDate.Date);
+    public string ReportDayTotal => $"{ReportDayOrders.Sum(o => o.Total)} ₴";
+    public string ReportDayCash => $"{ReportDayOrders.Where(o => o.Payment == "Готівка").Sum(o => o.Total)} ₴";
+    public string ReportDayCard => $"{ReportDayOrders.Where(o => o.Payment == "Картка").Sum(o => o.Total)} ₴";
+    public string ReportDayCount => ReportDayOrders.Count().ToString();
+    public IEnumerable<ShiftReportRow> ShiftReports => shifts
+        .Where(s => s.ClosedAt?.Date == ReportDate.Date)
+        .OrderByDescending(s => s.ClosedAt).Select(s => new ShiftReportRow(s));
+    public bool HasShiftReports => ShiftReports.Any();
+    public string ShiftReportNumber => CurrentShift.ReportNumber > 0
+        ? $"Звіт №{CurrentShift.ReportNumber:0000}" : "Номер після закриття";
     public bool IsOpenReceipt => SelectedCheck?.Status == "Відкрито";
     public bool IsClosedReceipt => SelectedCheck?.Status == "Закрито";
     public ShiftRecord CurrentShift => shifts[^1];
@@ -111,7 +127,21 @@ public partial class MainViewModel : ObservableObject
         try
         {
             var savedShifts = ShiftStorage.Read();
-            if (savedShifts.Count > 0) shifts = savedShifts;
+            if (savedShifts.Count > 0)
+            {
+                var number = savedShifts.Max(s => s.ReportNumber);
+                var migrated = false;
+                for (var i = 0; i < savedShifts.Count; i++)
+                {
+                    if (savedShifts[i].ClosedAt != null && savedShifts[i].ReportNumber == 0)
+                    {
+                        savedShifts[i] = savedShifts[i] with { ReportNumber = ++number };
+                        migrated = true;
+                    }
+                }
+                shifts = savedShifts;
+                if (migrated) ShiftStorage.Write(shifts);
+            }
             else ShiftStorage.Write(shifts);
         }
         catch (Exception) { Notice = "Не вдалося прочитати дані зміни."; }
@@ -124,6 +154,7 @@ public partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(IsChecks)); OnPropertyChanged(nameof(IsCheckout));
         OnPropertyChanged(nameof(IsAdminPage)); OnPropertyChanged(nameof(IsKitchen));
         OnPropertyChanged(nameof(IsAdminPrices)); OnPropertyChanged(nameof(IsAdminShift));
+        OnPropertyChanged(nameof(IsAdminReports));
     }
     partial void OnCategoryChanged(string value)
     {
@@ -158,6 +189,15 @@ public partial class MainViewModel : ObservableObject
     {
         OnPropertyChanged(nameof(VisibleChecks)); OnPropertyChanged(nameof(HasVisibleChecks));
     }
+    partial void OnReportDateChanged(DateTime value) => RefreshReports();
+    private void RefreshReports()
+    {
+        OnPropertyChanged(nameof(ReportDateText)); OnPropertyChanged(nameof(CanNextReportDay));
+        OnPropertyChanged(nameof(ReportDayTotal));
+        OnPropertyChanged(nameof(ReportDayCash)); OnPropertyChanged(nameof(ReportDayCard));
+        OnPropertyChanged(nameof(ReportDayCount)); OnPropertyChanged(nameof(ShiftReports));
+        OnPropertyChanged(nameof(HasShiftReports)); OnPropertyChanged(nameof(ShiftReportNumber));
+    }
     private void RefreshShift()
     {
         OnPropertyChanged(nameof(CurrentShift)); OnPropertyChanged(nameof(ShiftOpen));
@@ -165,7 +205,7 @@ public partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(ShiftTotal)); OnPropertyChanged(nameof(DashboardShiftTotal));
         OnPropertyChanged(nameof(ShiftCount));
         OnPropertyChanged(nameof(ShiftCash)); OnPropertyChanged(nameof(ShiftCard));
-        OnPropertyChanged(nameof(CanCloseShift)); OnPropertyChanged(nameof(CanSave));
+        OnPropertyChanged(nameof(CanCloseShift)); OnPropertyChanged(nameof(CanSave)); RefreshReports();
     }
     private void RefreshChecks()
     {
@@ -285,7 +325,7 @@ public partial class MainViewModel : ObservableObject
     {
         Page = Page switch
         {
-            "admin-prices" or "admin-shift" => "admin",
+            "admin-prices" or "admin-shift" or "admin-reports" => "admin",
             "stats" => statsReturnPage,
             "checks" or "admin" or "kitchen" or "menu" => "dashboard",
             "history" => "checks",
@@ -376,6 +416,17 @@ public partial class MainViewModel : ObservableObject
         if (!IsAdmin) return;
         ConfirmShiftClose = false; Notice = ""; Page = "admin-shift"; RefreshShift();
     }
+    [RelayCommand] private void OpenAdminReports()
+    {
+        if (!IsAdmin) return;
+        ReportDate = DateTime.Today; RefreshReports(); Notice = ""; Page = "admin-reports";
+    }
+    [RelayCommand] private void PreviousReportDay() => ReportDate = ReportDate.AddDays(-1);
+    [RelayCommand] private void NextReportDay()
+    {
+        if (ReportDate.Date < DateTime.Today) ReportDate = ReportDate.AddDays(1);
+    }
+    [RelayCommand] private void TodayReport() => ReportDate = DateTime.Today;
     [RelayCommand] private void RequestCloseShift()
     {
         if (CanCloseShift) ConfirmShiftClose = true;
@@ -386,14 +437,15 @@ public partial class MainViewModel : ObservableObject
         if (!CanCloseShift || !ConfirmShiftClose) return;
         var now = DateTime.Now;
         var orders = ShiftOrders.ToList();
-        var closed = CurrentShift with { ClosedAt = now, ClosedBy = Employee, Count = orders.Count,
+        var closed = CurrentShift with { ClosedAt = now, ClosedBy = Employee,
+            ReportNumber = shifts.Max(s => s.ReportNumber) + 1, Count = orders.Count,
             Total = orders.Sum(o => o.Total), Cash = orders.Where(o => o.Payment == "Готівка").Sum(o => o.Total),
             Card = orders.Where(o => o.Payment == "Картка").Sum(o => o.Total) };
         var updated = shifts.ToList(); updated[^1] = closed;
         try
         {
             ShiftStorage.Write(updated); shifts = updated; ConfirmShiftClose = false;
-            RefreshShift(); Notice = "Зміну закрито.";
+            RefreshShift(); Notice = $"Зміну закрито · звіт №{closed.ReportNumber:0000}.";
         }
         catch (Exception) { Notice = "Не вдалося закрити зміну."; }
     }
@@ -480,3 +532,4 @@ public partial class MainViewModel : ObservableObject
         catch (Exception) { Notice = "Не вдалося закрити чек. Спробуй ще раз."; }
     }
 }
+

@@ -38,7 +38,17 @@ public record SavedOrder(int Table, string Items, int Total, DateTime Created,
 }
 
 public record ShiftRecord(DateTime StartedAt, DateTime? ClosedAt = null, string ClosedBy = "",
-    int Count = 0, int Total = 0, int Cash = 0, int Card = 0);
+    int Count = 0, int Total = 0, int Cash = 0, int Card = 0, int ReportNumber = 0);
+
+public record ShiftReportRow(ShiftRecord Shift)
+{
+    public string NumberText => $"Звіт №{Shift.ReportNumber:0000}";
+    public string PeriodText => $"{Shift.StartedAt:dd.MM.yyyy HH:mm} — {Shift.ClosedAt:dd.MM.yyyy HH:mm}";
+    public string CountText => $"Чеків · {Shift.Count}";
+    public string TotalText => $"{Shift.Total} ₴";
+    public string PaymentText => $"Готівка · {Shift.Cash} ₴     Картка · {Shift.Card} ₴";
+    public string ClosedByText => $"Закрив · {Shift.ClosedBy}";
+}
 
 public record KitchenTicket(Guid Id, string Items, DateTime SentAt, bool Ready = false);
 public record KitchenJob(SavedOrder Order, KitchenTicket Ticket)

@@ -89,6 +89,7 @@
     <views:AdminView IsVisible="{Binding IsAdminPage}"/>
     <views:AdminPricesView IsVisible="{Binding IsAdminPrices}"/>
     <views:AdminShiftView IsVisible="{Binding IsAdminShift}"/>
+    <views:AdminReportsView IsVisible="{Binding IsAdminReports}"/>
     <views:KitchenView IsVisible="{Binding IsKitchen}"/>
   </Grid>
 </UserControl>
