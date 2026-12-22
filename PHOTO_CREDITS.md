@@ -1,6 +1,6 @@
 # Фотографії меню
 
-Кавові картки, позначені «Меню Шамі», кадровано з фотографій цього меню. Дозвіл правовласника на повторне використання не підтверджено. Решта карток складається з фотографій Pexels на спільному фоні.
+Картки, позначені «Меню Шамі», кадровано з фотографій цього меню. Дозвіл правовласника на повторне використання не підтверджено. Решта карток складається з фотографій Pexels на спільному фоні.
 
 | Файл | Джерело |
 | --- | --- |
@@ -23,7 +23,7 @@
 | tea-hibiscus.jpg | [Pexels 13976313](https://www.pexels.com/photo/13976313/) |
 | tea-ginger.jpg | [Pexels 30431319](https://www.pexels.com/photo/30431319/) |
 | tea-lemon.jpg | [Pexels 22469303](https://www.pexels.com/photo/22469303/) |
-| dessert-cheesecake.jpg | [Pexels 14841923](https://www.pexels.com/photo/14841923/) |
+| dessert-cheesecake.jpg | [Меню «Шамі»](https://img.ps.me/20059/06ccf5d5-8ab9-4a57-acf6-ba2e2de10495_image.jpeg) — кадрування |
 | dessert-brownie.jpg | [Pexels 5386676](https://www.pexels.com/photo/5386676/) |
 | dessert-tiramisu.jpg | [Pexels 36270709](https://www.pexels.com/photo/36270709/) |
 | dessert-lava.jpg | [Pexels 36270708](https://www.pexels.com/photo/36270708/) |
@@ -33,6 +33,13 @@
 | dessert-croissant.jpg | [Pexels 14411697](https://www.pexels.com/photo/14411697/) |
 | dessert-waffles.jpg | [Pexels 36999584](https://www.pexels.com/photo/36999584/) |
 | dessert-cookie.jpg | [Pexels 8081573](https://www.pexels.com/photo/8081573/) |
+
+| dessert-snickers.jpg | [Меню «Шамі»](https://img.ps.me/20059/0683a91b-bd5f-4dc3-835a-5e460c112b01_image.jpeg) — кадрування |
+| dessert-napoleon.jpg | [Меню «Шамі»](https://img.ps.me/20059/090b1b73-8c78-4ab2-b19b-668149cfb605_image.jpeg) — кадрування |
+| tea-raspberry-currant.jpg | [Меню «Шамі»](https://img.ps.me/20059/3f91142f-14b4-411b-b021-0ed2fb73a0a7_image.jpeg) — кадрування |
+| tea-ginger-lemon.jpg | [Меню «Шамі»](https://img.ps.me/20059/90558ab6-75c4-4f08-bd1b-4c4e617aa26d_image.jpeg) — кадрування |
+| tea-sea-buckthorn.jpg | [Меню «Шамі»](https://img.ps.me/20059/a35a7474-f174-4a5e-9988-37351971cda6_image.jpeg) — кадрування |
+| tea-mango-passion.jpg | [Меню «Шамі»](https://img.ps.me/20059/94fb6c4c-d7c2-4510-be0e-eee5fb7e0aed_image.jpeg) — кадрування |
 
 Фотографії використано за [ліцензією Pexels](https://www.pexels.com/license/).
 

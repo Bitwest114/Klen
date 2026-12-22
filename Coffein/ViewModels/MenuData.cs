@@ -35,5 +35,12 @@ public static class MenuData
         new("Круасан", "Десерти", 70, "dessert-croissant"),
         new("Бельгійські вафлі", "Десерти", 110, "dessert-waffles"),
         new("Печиво з шоколадом", "Десерти", 55, "dessert-cookie"),
+        // Натуральні чаї та десерти з меню «Шамі».
+        new("Снікерс", "Десерти", 120, "dessert-snickers"),
+        new("Наполеон", "Десерти", 120, "dessert-napoleon"),
+        new("Чай малина-порічка", "Чай", 80, "tea-raspberry-currant"),
+        new("Чай імбир-лимон", "Чай", 80, "tea-ginger-lemon"),
+        new("Чай обліпиха-апельсин", "Чай", 80, "tea-sea-buckthorn"),
+        new("Чай манго-маракуйя", "Чай", 80, "tea-mango-passion"),
     };
 }
