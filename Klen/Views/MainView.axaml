@@ -6,11 +6,11 @@
              xmlns:views="using:Klen.Views"
              x:Class="Klen.Views.MainView" x:Name="Root"
              mc:Ignorable="d" d:DesignWidth="390" d:DesignHeight="844"
-             x:CompileBindings="False" Background="#F6F2E9">
+             x:CompileBindings="False" Background="#F4EFE4">
   <Design.DataContext><vm:MainViewModel /></Design.DataContext>
   <UserControl.Styles>
     <Style Selector="TextBlock">
-      <Setter Property="Foreground" Value="#203B32"/>
+      <Setter Property="Foreground" Value="#19392F"/>
     </Style>
     <Style Selector="TextBlock.eyebrow">
       <Setter Property="FontSize" Value="10"/>
@@ -27,7 +27,7 @@
       <Setter Property="FontWeight" Value="SemiBold"/>
     </Style>
     <Style Selector="Button.tab">
-      <Setter Property="Background" Value="#E9E5DA"/>
+      <Setter Property="Background" Value="#E7E0D2"/>
       <Setter Property="HorizontalAlignment" Value="Stretch"/>
       <Setter Property="Height" Value="48"/>
       <Setter Property="FontSize" Value="14"/>
@@ -37,14 +37,14 @@
       <Setter Property="Foreground" Value="#FFFFFF"/>
     </Style>
     <Style Selector="Button.primary">
-      <Setter Property="Background" Value="#244B3E"/>
+      <Setter Property="Background" Value="#194C3B"/>
       <Setter Property="Foreground" Value="#FFFFFF"/>
       <Setter Property="Height" Value="52"/>
       <Setter Property="FontSize" Value="16"/>
       <Setter Property="CornerRadius" Value="17"/>
     </Style>
     <Style Selector="Button.add">
-      <Setter Property="Background" Value="#244B3E"/>
+      <Setter Property="Background" Value="#194C3B"/>
       <Setter Property="Foreground" Value="White"/>
       <Setter Property="Width" Value="46"/>
       <Setter Property="Height" Value="46"/>
@@ -53,11 +53,12 @@
       <Setter Property="Padding" Value="0"/>
     </Style>
     <Style Selector="Border.card">
-      <Setter Property="Background" Value="#FFFCF6"/>
-      <Setter Property="CornerRadius" Value="21"/>
+      <Setter Property="Background" Value="#FFFCF5"/>
+      <Setter Property="CornerRadius" Value="22"/>
       <Setter Property="Padding" Value="10"/>
-      <Setter Property="BorderBrush" Value="#E6DFD1"/>
+      <Setter Property="BorderBrush" Value="#DFD4BE"/>
       <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="BoxShadow" Value="0 3 9 0 #180E2D20"/>
     </Style>
   </UserControl.Styles>
   <Grid>

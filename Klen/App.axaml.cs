@@ -12,11 +12,10 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
-        if (ApplicationLifetime is ISingleViewApplicationLifetime lifetime)
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            lifetime.MainView = new MainView { DataContext = new MainViewModel() };
+            desktop.MainWindow = new MainWindow { DataContext = new MainViewModel() };
         }
-
         base.OnFrameworkInitializationCompleted();
     }
 }

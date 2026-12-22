@@ -1,20 +1,15 @@
-<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net11.0-browser</TargetFramework>
-    <OutputType>Exe</OutputType>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <OverrideHtmlAssetPlaceholders>false</OverrideHtmlAssetPlaceholders>
-    <WasmFingerprintAssets>false</WasmFingerprintAssets>
-    <WasmFingerprintDotnetJs>false</WasmFingerprintDotnetJs>
-    <WasmFingerprintBootConfig>false</WasmFingerprintBootConfig>
+    <ApplicationIcon>Assets\Brand\klen.ico</ApplicationIcon>
   </PropertyGroup>
-
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
     <PackageReference Include="Avalonia" />
-    <PackageReference Include="Avalonia.Browser" />
+    <PackageReference Include="Avalonia.Desktop" />
     <PackageReference Include="Avalonia.Themes.Fluent2" />
     <PackageReference Include="Avalonia.Fonts.Inter" />
     <PackageReference Include="CommunityToolkit.Mvvm" />

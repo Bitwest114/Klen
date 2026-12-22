@@ -29,11 +29,21 @@
               Stroke="#244B3E" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Width="21" Height="21" Stretch="Uniform"/>
       </Button>
     </Grid>
-    <Border Grid.Row="1" Background="#244B3E" CornerRadius="23" ClipToBounds="True" Padding="17,14" Margin="0,0,0,19">
+    <Border Grid.Row="1" CornerRadius="23" ClipToBounds="True" Padding="20,17" Margin="0,0,0,19">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+          <GradientStop Color="#143C30" Offset="0"/>
+          <GradientStop Color="#29654B" Offset="1"/>
+        </LinearGradientBrush>
+      </Border.Background>
       <Grid ColumnDefinitions="*,Auto">
+        <Path Grid.ColumnSpan="2" HorizontalAlignment="Right" VerticalAlignment="Center"
+              Width="112" Height="92" Margin="0,0,100,0" Stretch="Uniform" Opacity=".20"
+              IsHitTestVisible="False" Fill="#F0C46F"
+              Data="M50,0 L61,25 L72,17 L68,42 L86,30 L100,32 L91,52 L100,58 L78,77 L55,77 L54,95 L47,95 L47,77 L22,77 L0,58 L9,52 L0,32 L14,30 L32,42 L28,17 L39,25 Z"/>
         <StackPanel Spacing="3">
-          <TextBlock Classes="eyebrow" Text="ПОТОЧНЕ ЗАМОВЛЕННЯ" Foreground="#C5D6B7"/>
-          <TextBlock Text="{Binding TableText}" FontSize="26" FontWeight="Bold" Foreground="#FFFFFF"/>
+          <TextBlock Classes="eyebrow" Text="●  ПОТОЧНЕ ЗАМОВЛЕННЯ" Foreground="#F0C879"/>
+          <TextBlock Text="{Binding TableText}" FontSize="29" FontWeight="Bold" Foreground="#FFFFFF"/>
         </StackPanel>
         <Button Grid.Column="1" Command="{Binding OpenTablesCommand}" Background="#396252" Foreground="#FFFFFF"
                 Padding="13,9" VerticalAlignment="Center" Content="Змінити"/>
@@ -67,7 +77,7 @@
         <ItemsControl.ItemTemplate>
           <DataTemplate>
             <Border Classes="card" Margin="0,0,7,9">
-              <Grid RowDefinitions="104,*,46">
+              <Grid RowDefinitions="120,*,46">
                 <Border Background="#EFE6D5" CornerRadius="15" ClipToBounds="True">
                   <views:ProductArt/>
                 </Border>
