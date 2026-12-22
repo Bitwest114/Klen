@@ -23,8 +23,8 @@
         <Path Data="M3,11 L12,3 L21,11 M6,10 L6,21 L10,21 L10,15 L14,15 L14,21 L18,21 L18,10"
               Stroke="#D6B36D" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Width="21" Height="21" Stretch="Uniform"/>
       </Button>
-      <Button Grid.Column="3" Command="{Binding OpenStatsCommand}" Background="#293A2F" Width="42" Height="44" Padding="0"
-              AutomationProperties.Name="Статистика" ToolTip.Tip="Статистика">
+      <Button Grid.Column="3" Command="{Binding OpenChecksPageCommand}" Background="#293A2F" Width="42" Height="44" Padding="0"
+              AutomationProperties.Name="Чеки" ToolTip.Tip="Чеки">
         <Path Data="M4,20 L20,20 M7,17 L7,11 M12,17 L12,5 M17,17 L17,8"
               Stroke="#D6B36D" StrokeThickness="2" StrokeLineCap="Round" Width="21" Height="21" Stretch="Uniform"/>
       </Button>
@@ -52,8 +52,10 @@
           <TextBlock Text="{Binding TableText}" FontSize="29" FontWeight="Bold" Foreground="#FFFFFF"/>
           <TextBlock IsVisible="{Binding IsAddingToCheck}" Text="Дозамовлення до відкритого чека" FontSize="13" Foreground="#F0C879"/>
         </StackPanel>
-        <Button Grid.Column="1" Command="{Binding OpenTablesCommand}" Background="#345841" Foreground="#FFFFFF"
-                Padding="13,9" VerticalAlignment="Center" Content="Змінити"/>
+        <StackPanel Grid.Column="1" Spacing="5" VerticalAlignment="Center">
+          <Button Command="{Binding BackCommand}" Background="#345841" Padding="10,6" Content="‹ Назад"/>
+          <Button Command="{Binding OpenTablesCommand}" Background="#345841" Padding="10,6" Content="Змінити стіл"/>
+        </StackPanel>
       </Grid>
     </Border>
     <Grid Grid.Row="2" ColumnDefinitions="*,*,*" Margin="0,0,0,17">

@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Coffein.Views.AdminShiftView" x:CompileBindings="False">
+  <ScrollViewer>
+    <StackPanel MaxWidth="600" Margin="18,16" Spacing="12">
+      <Grid ColumnDefinitions="44,*">
+        <Button Content="‹" FontSize="29" Background="#293A2F" Width="44" Height="44" Command="{Binding BackCommand}"/>
+        <TextBlock Grid.Column="1" Text="Керування зміною" FontSize="25" FontWeight="Bold" Margin="12,0,0,0" VerticalAlignment="Center"/>
+      </Grid>
+      <Border Classes="card" Padding="18">
+        <StackPanel Spacing="6">
+          <TextBlock Text="{Binding ShiftStatus}" FontSize="21" FontWeight="Bold" Foreground="#F0C879"/>
+          <TextBlock Text="{Binding ShiftStarted, StringFormat='Початок · {0}'}" Foreground="#A8B8A9"/>
+          <TextBlock Text="{Binding ShiftCount, StringFormat='Закритих чеків · {0}'}"/>
+          <TextBlock Text="{Binding ShiftCash, StringFormat='Готівка · {0}'}"/>
+          <TextBlock Text="{Binding ShiftCard, StringFormat='Картка · {0}'}"/>
+          <TextBlock Text="{Binding ShiftTotal, StringFormat='Разом · {0}'}" FontSize="23" FontWeight="Bold"/>
+        </StackPanel>
+      </Border>
+      <TextBlock IsVisible="{Binding HasOpenChecks}" Text="Спочатку закрий усі відкриті чеки." Foreground="#F0C879" TextWrapping="Wrap"/>
+      <TextBlock IsVisible="{Binding HasNotice}" Text="{Binding Notice}" Foreground="#F0C879" TextWrapping="Wrap"/>
+      <Button Classes="primary" Content="Закрити зміну" IsVisible="{Binding ShiftOpen}" IsEnabled="{Binding CanCloseShift}"
+              Command="{Binding RequestCloseShiftCommand}"/>
+      <StackPanel IsVisible="{Binding ConfirmShiftClose}" Spacing="8">
+        <TextBlock Text="Підтвердити закриття зміни?" FontWeight="Bold"/>
+        <Button Classes="primary" Content="Підтвердити" Command="{Binding CloseShiftCommand}"/>
+        <Button Classes="tab" Content="Скасувати" Command="{Binding CancelCloseShiftCommand}"/>
+      </StackPanel>
+      <Button Classes="primary" Content="Відкрити нову зміну" IsVisible="{Binding !ShiftOpen}" Command="{Binding StartShiftCommand}"/>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

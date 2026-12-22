@@ -33,9 +33,13 @@ public record SavedOrder(int Table, string Items, int Total, DateTime Created,
     public string TotalText => $"{Total} ₴";
     public string PaymentText => Status == "Відкрито" ? "Очікує оплати" : Payment;
     public bool HasPendingKitchen => !string.IsNullOrWhiteSpace(PendingKitchen);
-    public string KitchenText => HasPendingKitchen ? "Є позиції для кухні" : "Передано на кухню";
-    public string BillText => BillPrintedAt.HasValue ? "Рахунок надруковано" : "Рахунок ще не надруковано";
+    public string KitchenText => HasPendingKitchen ? "Є позиції для виготовлення" : "Передано на виготовлення";
+    public string BillText => BillPrintedAt.HasValue ? "Чек передано на друк" : "Чек ще не друкували";
+    public string ReceiptText => ReceiptLines == null ? Items : string.Join(Environment.NewLine, ReceiptLines);
 }
+
+public record ShiftRecord(DateTime StartedAt, DateTime? ClosedAt = null, string ClosedBy = "",
+    int Count = 0, int Total = 0, int Cash = 0, int Card = 0);
 
 public record KitchenTicket(Guid Id, string Items, DateTime SentAt, bool Ready = false);
 public record KitchenJob(SavedOrder Order, KitchenTicket Ticket)
@@ -61,5 +65,6 @@ public partial class AdminProduct : ObservableObject
 [JsonSourceGenerationOptions(WriteIndented = true)]
 [JsonSerializable(typeof(List<SavedOrder>))]
 [JsonSerializable(typeof(Dictionary<string, int>))]
+[JsonSerializable(typeof(List<ShiftRecord>))]
 internal partial class OrderJsonContext : JsonSerializerContext;
 

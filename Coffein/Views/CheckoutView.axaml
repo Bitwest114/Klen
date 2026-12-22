@@ -1,39 +1,43 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:views="using:Coffein.Views"
-             x:Class="Coffein.Views.CheckoutView" x:Name="Root"
-             x:CompileBindings="False">
+             x:Class="Coffein.Views.CheckoutView" x:Name="Root" x:CompileBindings="False">
   <ScrollViewer>
-    <StackPanel MaxWidth="480" Margin="18,16" Spacing="14">
-      <Grid ColumnDefinitions="44,*">
-        <Button Content="‹" FontSize="29" Background="#293A2F" Width="44" Height="44" Command="{Binding CancelCheckoutCommand}"/>
-        <TextBlock Grid.Column="1" Text="Розрахунок" FontSize="25" FontWeight="Bold" VerticalAlignment="Center" Margin="12,0,0,0"/>
+    <StackPanel MaxWidth="540" Margin="18,16" Spacing="14">
+      <Grid ColumnDefinitions="Auto,*">
+        <Button Content="‹ Назад" Background="#293A2F" Height="44" Padding="12,0" Command="{Binding CancelCheckoutCommand}"/>
+        <TextBlock Grid.Column="1" Text="Чек" FontSize="25" FontWeight="Bold" VerticalAlignment="Center" Margin="12,0,0,0"/>
       </Grid>
-      <Border Classes="card" Padding="16">
-        <StackPanel Spacing="8">
+      <Border Classes="card" Padding="18">
+        <StackPanel Spacing="9">
           <TextBlock Text="{Binding SelectedCheck.TableText}" FontSize="21" FontWeight="Bold"/>
-          <TextBlock Text="{Binding SelectedCheck.Items}" TextWrapping="Wrap"/>
-          <TextBlock Text="{Binding SelectedCheck.TotalText}" FontSize="26" FontWeight="Bold"/>
+          <TextBlock Text="{Binding SelectedCheck.TimeText}" FontSize="13" Foreground="#A8B8A9"/>
+          <TextBlock Text="Позиції" FontWeight="Bold" Foreground="#D6B36D"/>
+          <TextBlock Text="{Binding SelectedCheck.ReceiptText}" TextWrapping="Wrap"/>
+          <Border Height="1" Background="#405745" Margin="0,4"/>
+          <TextBlock IsVisible="{Binding IsClosedReceipt}" Text="{Binding SelectedCheck.PaymentText, StringFormat='Оплата · {0}'}"/>
+          <TextBlock Text="{Binding SelectedCheck.TotalText, StringFormat='Разом · {0}'}" FontSize="24" FontWeight="Bold"/>
         </StackPanel>
       </Border>
       <TextBlock IsVisible="{Binding HasNotice}" Text="{Binding Notice}" Foreground="#D6B36D" TextWrapping="Wrap"/>
-      <TextBlock Text="Робота із замовленням" FontSize="19" FontWeight="Bold"/>
-      <TextBlock Text="{Binding KitchenStatus}" Foreground="#A8B8A9"/>
-      <Button Classes="primary" HorizontalAlignment="Stretch" Content="1 · Передати на кухню"
-              IsEnabled="{Binding CanSendKitchen}" Command="{Binding SendKitchenCommand}"/>
-      <TextBlock Text="{Binding BillStatus}" Foreground="#A8B8A9"/>
-      <Button Classes="primary" HorizontalAlignment="Stretch" Content="2 · Друк рахунку"
-              IsEnabled="{Binding CanPrintBill}" Command="{Binding PrintBillCommand}"/>
-      <Button Background="#293A2F" Height="44" HorizontalAlignment="Stretch" Content="+ Дозамовлення"
-              Command="{Binding AddToCheckCommand}"/>
-      <TextBlock Text="Спосіб оплати" FontSize="19" FontWeight="Bold"/>
-      <Grid ColumnDefinitions="*,*" >
-        <Button Classes="tab" Classes.active="{Binding CashSelected}" Content="Готівка" Margin="0,0,6,0"
-                Command="{Binding SelectPaymentCommand}" CommandParameter="Готівка"/>
-        <Button Grid.Column="1" Classes="tab" Classes.active="{Binding CardSelected}" Content="Картка"
-                Command="{Binding SelectPaymentCommand}" CommandParameter="Картка"/>
-      </Grid>
-      <Button Classes="primary" HorizontalAlignment="Stretch" Content="3 · Закрити чек" IsEnabled="{Binding CanClose}" Command="{Binding CloseCheckCommand}"/>
+      <StackPanel IsVisible="{Binding IsOpenReceipt}" Spacing="12">
+        <TextBlock Text="{Binding KitchenStatus}" Foreground="#A8B8A9"/>
+        <Button Classes="primary" HorizontalAlignment="Stretch" Content="На виготовлення"
+                IsEnabled="{Binding CanSendKitchen}" Command="{Binding SendKitchenCommand}"/>
+        <Button Background="#293A2F" Height="44" HorizontalAlignment="Stretch" Content="+ Дозамовлення"
+                Command="{Binding AddToCheckCommand}"/>
+        <TextBlock Text="Спосіб оплати" FontSize="19" FontWeight="Bold"/>
+        <Grid ColumnDefinitions="*,*">
+          <Button Classes="tab" Classes.active="{Binding CashSelected}" Content="Готівка" Margin="0,0,6,0"
+                  Command="{Binding SelectPaymentCommand}" CommandParameter="Готівка"/>
+          <Button Grid.Column="1" Classes="tab" Classes.active="{Binding CardSelected}" Content="Картка"
+                  Command="{Binding SelectPaymentCommand}" CommandParameter="Картка"/>
+        </Grid>
+        <TextBlock Text="{Binding BillStatus}" Foreground="#A8B8A9" TextWrapping="Wrap"/>
+      </StackPanel>
+      <Button Classes="primary" HorizontalAlignment="Stretch" Content="Друк чека"
+              IsEnabled="{Binding CanPrintReceipt}" Command="{Binding PrintBillCommand}"/>
+      <Button Classes="primary" HorizontalAlignment="Stretch" Content="Закрити чек"
+              IsVisible="{Binding IsOpenReceipt}" IsEnabled="{Binding CanClose}" Command="{Binding CloseCheckCommand}"/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

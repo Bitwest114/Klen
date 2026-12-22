@@ -12,6 +12,9 @@ public partial class MainViewModel : ObservableObject
     public ObservableCollection<SavedOrder> Orders { get; } = new();
     public ObservableCollection<AdminProduct> AdminProducts { get; } = new();
     private SavedOrder? addingToCheck;
+    private string checkoutReturnPage = "checks";
+    private string statsReturnPage = "dashboard";
+    private List<ShiftRecord> shifts = new() { new ShiftRecord(DateTime.Today) };
     public int[] Tables { get; } = new[] { 1, 2, 3, 4, 5, 6 };
     [ObservableProperty] private int table = 3;
     [ObservableProperty] private string category = "Кава";
@@ -26,14 +29,37 @@ public partial class MainViewModel : ObservableObject
     public bool NoResults => Products.Count == 0;
     public bool IsAdmin => Employee == "Максим · бармен";
     public bool IsAdminPage => Page == "admin";
+    public bool IsAdminPrices => Page == "admin-prices";
+    public bool IsAdminShift => Page == "admin-shift";
+    public bool IsOpenReceipt => SelectedCheck?.Status == "Відкрито";
+    public bool IsClosedReceipt => SelectedCheck?.Status == "Закрито";
+    public ShiftRecord CurrentShift => shifts[^1];
+    public bool ShiftOpen => CurrentShift.ClosedAt == null;
+    public string ShiftStatus => ShiftOpen ? "Зміна відкрита" : "Зміна закрита";
+    public string ShiftStarted => CurrentShift.StartedAt.ToString("dd.MM.yyyy HH:mm");
+    private IEnumerable<SavedOrder> ShiftOrders => Orders.Where(o => o.Status == "Закрито"
+        && (o.ClosedAt ?? o.Created) >= CurrentShift.StartedAt
+        && (CurrentShift.ClosedAt == null || (o.ClosedAt ?? o.Created) <= CurrentShift.ClosedAt));
+    public string ShiftTotal => $"{(ShiftOpen ? ShiftOrders.Sum(o => o.Total) : CurrentShift.Total)} ₴";
+    public string ShiftCount => (ShiftOpen ? ShiftOrders.Count() : CurrentShift.Count).ToString();
+    public string ShiftCash => $"{(ShiftOpen ? ShiftOrders.Where(o => o.Payment == "Готівка").Sum(o => o.Total) : CurrentShift.Cash)} ₴";
+    public string ShiftCard => $"{(ShiftOpen ? ShiftOrders.Where(o => o.Payment == "Картка").Sum(o => o.Total) : CurrentShift.Card)} ₴";
+    public bool CanCloseShift => IsAdmin && ShiftOpen && !HasOpenChecks && !HasItems;
+    [ObservableProperty] private bool confirmShiftClose;
+    [ObservableProperty] private bool showClosed;
+    public bool ShowOpen => !ShowClosed;
+    public IEnumerable<SavedOrder> VisibleChecks => Orders.Where(o => o.Status == (ShowClosed ? "Закрито" : "Відкрито"));
+    public bool HasVisibleChecks => VisibleChecks.Any();
     public bool IsKitchen => Page == "kitchen";
     public IEnumerable<KitchenJob> KitchenJobs => Orders.SelectMany(o =>
         (o.KitchenTickets ?? new()).Where(t => !t.Ready).Select(t => new KitchenJob(o, t)));
     public bool HasKitchenJobs => KitchenJobs.Any();
-    public bool CanSendKitchen => SelectedCheck?.HasPendingKitchen == true;
-    public bool CanPrintBill => SelectedCheck != null && !SelectedCheck.HasPendingKitchen;
+    public bool CanSendKitchen => IsOpenReceipt && SelectedCheck?.HasPendingKitchen == true;
+    public bool CanPrintBill => IsOpenReceipt && SelectedCheck?.HasPendingKitchen == false && (CashSelected || CardSelected);
     public string KitchenStatus => SelectedCheck?.KitchenText ?? "";
-    public string BillStatus => SelectedCheck?.BillText ?? "";
+    public string BillStatus => SelectedCheck?.BillPrintedAt != null && SelectedCheck.Payment != Payment
+        ? "Спосіб оплати змінено. Повтори друк." : SelectedCheck?.BillText ?? "";
+    public bool CanPrintReceipt => CanPrintBill || (IsClosedReceipt && (CashSelected || CardSelected));
     public bool IsAddingToCheck => addingToCheck != null;
     public bool IsLogin => Page == "login";
     public bool IsDashboard => Page == "dashboard";
@@ -58,8 +84,8 @@ public partial class MainViewModel : ObservableObject
     public bool HasOrders => Orders.Count > 0;
     public bool CashSelected => Payment == "Готівка";
     public bool CardSelected => Payment == "Картка";
-    public bool CanSave => HasItems && !string.IsNullOrEmpty(Employee);
-    public bool CanClose => CanPrintBill && (CashSelected || CardSelected);
+    public bool CanSave => HasItems && !string.IsNullOrEmpty(Employee) && ShiftOpen;
+    public bool CanClose => CanPrintBill && (SelectedCheck?.BillPrintedAt == null || SelectedCheck.Payment == Payment);
     public IEnumerable<SavedOrder> OpenChecks => Orders.Where(o => o.Status == "Відкрито");
     public bool HasOpenChecks => OpenChecks.Any();
     public string OpenChecksCount => OpenChecks.Count().ToString();
@@ -83,6 +109,13 @@ public partial class MainViewModel : ObservableObject
                     Orders.Add(order);
         }
         catch (Exception) { Notice = "Не вдалося прочитати історію замовлень."; }
+        try
+        {
+            var savedShifts = ShiftStorage.Read();
+            if (savedShifts.Count > 0) shifts = savedShifts;
+            else ShiftStorage.Write(shifts);
+        }
+        catch (Exception) { Notice = "Не вдалося прочитати дані зміни."; }
     }
     partial void OnPageChanged(string value)
     {
@@ -91,6 +124,7 @@ public partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(IsLogin)); OnPropertyChanged(nameof(IsDashboard)); OnPropertyChanged(nameof(IsStats));
         OnPropertyChanged(nameof(IsChecks)); OnPropertyChanged(nameof(IsCheckout));
         OnPropertyChanged(nameof(IsAdminPage)); OnPropertyChanged(nameof(IsKitchen));
+        OnPropertyChanged(nameof(IsAdminPrices)); OnPropertyChanged(nameof(IsAdminShift));
     }
     partial void OnCategoryChanged(string value)
     {
@@ -109,20 +143,38 @@ public partial class MainViewModel : ObservableObject
     partial void OnPaymentChanged(string value)
     {
         OnPropertyChanged(nameof(CashSelected)); OnPropertyChanged(nameof(CardSelected));
-        OnPropertyChanged(nameof(CanClose));
+        OnPropertyChanged(nameof(CanClose)); OnPropertyChanged(nameof(CanPrintBill));
+        OnPropertyChanged(nameof(CanPrintReceipt)); OnPropertyChanged(nameof(BillStatus));
     }
     partial void OnSelectedCheckChanged(SavedOrder? value)
     {
         OnPropertyChanged(nameof(CanClose)); OnPropertyChanged(nameof(CanSendKitchen));
         OnPropertyChanged(nameof(CanPrintBill)); OnPropertyChanged(nameof(KitchenStatus));
-        OnPropertyChanged(nameof(BillStatus));
+        OnPropertyChanged(nameof(BillStatus)); OnPropertyChanged(nameof(IsOpenReceipt));
+        OnPropertyChanged(nameof(IsClosedReceipt)); OnPropertyChanged(nameof(CanPrintReceipt));
+    }
+    partial void OnShowClosedChanged(bool value)
+    {
+        OnPropertyChanged(nameof(ShowOpen)); RefreshVisibleChecks();
+    }
+    private void RefreshVisibleChecks()
+    {
+        OnPropertyChanged(nameof(VisibleChecks)); OnPropertyChanged(nameof(HasVisibleChecks));
+    }
+    private void RefreshShift()
+    {
+        OnPropertyChanged(nameof(CurrentShift)); OnPropertyChanged(nameof(ShiftOpen));
+        OnPropertyChanged(nameof(ShiftStatus)); OnPropertyChanged(nameof(ShiftStarted));
+        OnPropertyChanged(nameof(ShiftTotal)); OnPropertyChanged(nameof(ShiftCount));
+        OnPropertyChanged(nameof(ShiftCash)); OnPropertyChanged(nameof(ShiftCard));
+        OnPropertyChanged(nameof(CanCloseShift)); OnPropertyChanged(nameof(CanSave));
     }
     private void RefreshChecks()
     {
         OnPropertyChanged(nameof(OpenChecks)); OnPropertyChanged(nameof(HasOpenChecks));
         OnPropertyChanged(nameof(OpenChecksCount));
         OnPropertyChanged(nameof(HasOrders)); OnPropertyChanged(nameof(KitchenJobs));
-        OnPropertyChanged(nameof(HasKitchenJobs)); RefreshStatistics();
+        OnPropertyChanged(nameof(HasKitchenJobs)); RefreshVisibleChecks(); RefreshShift(); RefreshStatistics();
     }
     private void RefreshStatistics()
     {
@@ -136,7 +188,7 @@ public partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(Count)); OnPropertyChanged(nameof(TotalText));
         OnPropertyChanged(nameof(CartLabel)); OnPropertyChanged(nameof(HasItems));
         OnPropertyChanged(nameof(IsEmpty));
-        OnPropertyChanged(nameof(CanSave));
+        OnPropertyChanged(nameof(CanSave)); OnPropertyChanged(nameof(CanCloseShift));
     }
     // Навчальні коди. У робочій системі перевірку виконує сервер.
     [RelayCommand] private void Login()
@@ -155,7 +207,7 @@ public partial class MainViewModel : ObservableObject
         Notice = "";
         Page = "dashboard";
         OnPropertyChanged(nameof(CanSave));
-        RefreshStatistics();
+        RefreshShift(); RefreshStatistics();
     }
     [RelayCommand] private void Logout()
     {
@@ -166,16 +218,27 @@ public partial class MainViewModel : ObservableObject
     }
     [RelayCommand] private void SelectPayment(string method) => Payment = method;
     [RelayCommand] private void OpenDashboard() { Page = "dashboard"; Notice = ""; }
-    [RelayCommand] private void NewOrder() { if (!HasItems) SetAddingToCheck(null); Page = HasItems ? "menu" : "tables"; Notice = ""; }
-    [RelayCommand] private void OpenStats() { RefreshStatistics(); Page = "stats"; Notice = ""; }
-    [RelayCommand] private void OpenChecksPage() { Page = "checks"; Notice = ""; }
+    [RelayCommand] private void NewOrder()
+    {
+        if (!ShiftOpen) { Notice = "Зміна закрита. Максим може відкрити нову в адмінпанелі."; return; }
+        if (!HasItems) SetAddingToCheck(null);
+        Page = HasItems ? "menu" : "tables"; Notice = "";
+    }
+    [RelayCommand] private void OpenStats() { statsReturnPage = Page; RefreshStatistics(); Page = "stats"; Notice = ""; }
+    [RelayCommand] private void OpenChecksPage() { ShowClosed = false; Page = "checks"; Notice = ""; }
+    [RelayCommand] private void ShowOpenChecks() => ShowClosed = false;
+    [RelayCommand] private void ShowClosedChecks() => ShowClosed = true;
     [RelayCommand] private void OpenCheck(SavedOrder order)
     {
-        SelectedCheck = order; Payment = ""; Notice = ""; Page = "checkout";
+        checkoutReturnPage = Page;
+        SelectedCheck = order;
+        Payment = order.Payment is "Готівка" or "Картка" ? order.Payment : "";
+        Notice = ""; Page = "checkout";
     }
     [RelayCommand] private void CancelCheckout()
     {
-        SelectedCheck = null; Payment = ""; Notice = ""; Page = "checks";
+        ShowClosed = IsClosedReceipt;
+        SelectedCheck = null; Payment = ""; Notice = ""; Page = checkoutReturnPage;
     }
     [RelayCommand] private void ShowCategory(string name)
     {
@@ -219,12 +282,14 @@ public partial class MainViewModel : ObservableObject
         Page = "tables"; Notice = "";
     }
     [RelayCommand] private void ClearCart() { Cart.Clear(); Payment = ""; RefreshCart(); Notice = ""; }
-    [RelayCommand] private void OpenHistory() { Page = "history"; Notice = ""; }
+    [RelayCommand] private void OpenHistory() { ShowClosed = true; Page = "checks"; Notice = ""; }
     [RelayCommand] private void Back()
     {
         Page = Page switch
         {
-            "stats" or "checks" or "admin" or "kitchen" => "dashboard",
+            "admin-prices" or "admin-shift" => "admin",
+            "stats" => statsReturnPage,
+            "checks" or "admin" or "kitchen" or "menu" => "dashboard",
             "history" => "checks",
             "tables" => "dashboard",
             _ => "menu"
@@ -235,7 +300,7 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand] private void SelectTakeaway() { SetAddingToCheck(null); Table = 0; Page = "menu"; }
     [RelayCommand] private void SaveOrder()
     {
-        if (!CanSave) return;
+        if (!CanSave) { Notice = "Відкрий зміну перед збереженням замовлення."; return; }
         var items = string.Join(", ", Cart.Select(x => x.OrderText));
         if (addingToCheck != null && !OpenChecks.Contains(addingToCheck))
         { Notice = "Цей чек уже закрито. Повернись до списку чеків."; return; }
@@ -262,7 +327,8 @@ public partial class MainViewModel : ObservableObject
             else Orders[Orders.IndexOf(existing)] = order;
             Cart.Clear(); SetAddingToCheck(null); Payment = ""; RefreshCart(); RefreshStatistics();
             RefreshChecks();
-            SelectedCheck = order; Page = "checkout";
+            checkoutReturnPage = "dashboard";
+            ShowClosed = false; SelectedCheck = order; Page = "checkout";
             Notice = $"Замовлення збережено · {TableText}";
         }
         catch (Exception) { Notice = "Не вдалося зберегти. Спробуй ще раз."; }
@@ -274,6 +340,7 @@ public partial class MainViewModel : ObservableObject
     }
     [RelayCommand] private void AddToCheck()
     {
+        if (!ShiftOpen) { Notice = "Зміна закрита."; return; }
         if (SelectedCheck == null || !OpenChecks.Contains(SelectedCheck)) return;
         if (HasItems) { Notice = "Спочатку збережи або очисти поточний кошик."; return; }
         Table = SelectedCheck.Table;
@@ -298,9 +365,47 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand] private void OpenAdmin()
     {
         if (!IsAdmin) return;
+        Notice = ""; ConfirmShiftClose = false; Page = "admin";
+    }
+    [RelayCommand] private void OpenAdminPrices()
+    {
+        if (!IsAdmin) return;
         AdminProducts.Clear();
         foreach (var product in MenuData.Items) AdminProducts.Add(new AdminProduct(product));
-        Notice = ""; Page = "admin";
+        Notice = ""; Page = "admin-prices";
+    }
+    [RelayCommand] private void OpenAdminShift()
+    {
+        if (!IsAdmin) return;
+        ConfirmShiftClose = false; Notice = ""; Page = "admin-shift"; RefreshShift();
+    }
+    [RelayCommand] private void RequestCloseShift()
+    {
+        if (CanCloseShift) ConfirmShiftClose = true;
+    }
+    [RelayCommand] private void CancelCloseShift() => ConfirmShiftClose = false;
+    [RelayCommand] private void CloseShift()
+    {
+        if (!CanCloseShift || !ConfirmShiftClose) return;
+        var now = DateTime.Now;
+        var orders = ShiftOrders.ToList();
+        var closed = CurrentShift with { ClosedAt = now, ClosedBy = Employee, Count = orders.Count,
+            Total = orders.Sum(o => o.Total), Cash = orders.Where(o => o.Payment == "Готівка").Sum(o => o.Total),
+            Card = orders.Where(o => o.Payment == "Картка").Sum(o => o.Total) };
+        var updated = shifts.ToList(); updated[^1] = closed;
+        try
+        {
+            ShiftStorage.Write(updated); shifts = updated; ConfirmShiftClose = false;
+            RefreshShift(); Notice = "Зміну закрито.";
+        }
+        catch (Exception) { Notice = "Не вдалося закрити зміну."; }
+    }
+    [RelayCommand] private void StartShift()
+    {
+        if (!IsAdmin || ShiftOpen) return;
+        var updated = shifts.ToList(); updated.Add(new ShiftRecord(DateTime.Now));
+        try { ShiftStorage.Write(updated); shifts = updated; RefreshShift(); Notice = "Нову зміну відкрито."; }
+        catch (Exception) { Notice = "Не вдалося відкрити зміну."; }
     }
     [RelayCommand] private void SavePrice(AdminProduct item)
     {
@@ -349,7 +454,7 @@ public partial class MainViewModel : ObservableObject
         var tickets = (SelectedCheck.KitchenTickets ?? new()).ToList();
         tickets.Add(new KitchenTicket(Guid.NewGuid(), SelectedCheck.PendingKitchen, DateTime.Now));
         var updated = SelectedCheck with { PendingKitchen = "", KitchenTickets = tickets };
-        if (ReplaceOrder(SelectedCheck, updated)) Notice = "Позиції передано на кухню.";
+        if (ReplaceOrder(SelectedCheck, updated)) Notice = "Позиції передано на виготовлення.";
     }
     [RelayCommand] private void MarkReady(KitchenJob job)
     {
@@ -362,14 +467,15 @@ public partial class MainViewModel : ObservableObject
     }
     [RelayCommand] private void PrintBill()
     {
-        if (!CanPrintBill || SelectedCheck == null) return;
+        if (SelectedCheck == null || (!CanPrintBill && !(IsClosedReceipt && (CashSelected || CardSelected)))) return;
         try
         {
-            if (!ReceiptPrinter.Print(SelectedCheck)) return;
-            if (ReplaceOrder(SelectedCheck, SelectedCheck with { BillPrintedAt = DateTime.Now }))
-                Notice = "Рахунок передано на друк.";
+            var receipt = SelectedCheck with { Payment = Payment };
+            if (!ReceiptPrinter.Print(receipt)) return;
+            if (ReplaceOrder(SelectedCheck, receipt with { BillPrintedAt = DateTime.Now }))
+                Notice = "Чек передано на друк.";
         }
-        catch (Exception) { Notice = "Не вдалося надрукувати рахунок. Перевір принтер."; }
+        catch (Exception) { Notice = "Не вдалося надрукувати чек. Перевір принтер."; }
     }
     [RelayCommand] private void CloseCheck()
     {

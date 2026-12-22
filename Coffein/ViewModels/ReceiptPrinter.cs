@@ -69,7 +69,7 @@ public static class ReceiptPrinter
             }
             var dc = dialog.Dc;
             if (dc == IntPtr.Zero) throw new IOException("Printer context unavailable.");
-            var info = new DocInfo { Size = Marshal.SizeOf<DocInfo>(), Name = "Coffein · Рахунок" };
+            var info = new DocInfo { Size = Marshal.SizeOf<DocInfo>(), Name = "Coffein · Чек" };
             if (StartDocW(dc, ref info) <= 0) throw new IOException("StartDoc failed.");
             started = true;
             if (StartPage(dc) <= 0) throw new IOException("StartPage failed.");
@@ -82,11 +82,12 @@ public static class ReceiptPrinter
             var marginX = Math.Max(10, dpiX / 8);
             var y = Math.Max(10, dpiY / 8);
             var text = new StringBuilder()
-                .AppendLine("Coffein").AppendLine("Рахунок")
+                .AppendLine("Coffein").AppendLine("Чек")
                 .AppendLine(order.TableText).AppendLine(DateTime.Now.ToString("dd.MM.yyyy HH:mm"))
                 .AppendLine("------------------------")
                 .AppendLine(order.ReceiptLines == null ? order.Items : string.Join(Environment.NewLine, order.ReceiptLines))
-                .AppendLine("------------------------").AppendLine($"Разом: {order.TotalText}")
+                .AppendLine("------------------------").AppendLine($"Оплата: {order.Payment}")
+                .AppendLine($"Разом: {order.TotalText}")
                 .AppendLine("Дякуємо за відвідування!").ToString();
             const uint wordBreak = 0x10, noPrefix = 0x800, calculate = 0x400;
             var rect = new Rect { Left = marginX, Top = y, Right = width - marginX, Bottom = height };
@@ -109,3 +110,4 @@ public static class ReceiptPrinter
         }
     }
 }
+

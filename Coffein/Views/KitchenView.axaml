@@ -4,7 +4,7 @@
   <Grid RowDefinitions="Auto,*" Margin="18,16" MaxWidth="760">
     <Grid ColumnDefinitions="44,*" Margin="0,0,0,16">
       <Button Content="‹" FontSize="29" Background="#293A2F" Width="44" Height="44" Command="{Binding BackCommand}"/>
-      <TextBlock Grid.Column="1" Text="Черга кухні" FontSize="25" FontWeight="Bold" Margin="12,0,0,0" VerticalAlignment="Center"/>
+      <TextBlock Grid.Column="1" Text="Черга виготовлення" FontSize="25" FontWeight="Bold" Margin="12,0,0,0" VerticalAlignment="Center"/>
     </Grid>
     <ScrollViewer Grid.Row="1">
       <StackPanel Spacing="10">

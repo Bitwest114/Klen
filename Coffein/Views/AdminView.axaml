@@ -1,46 +1,25 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="Coffein.Views.AdminView" x:Name="Root" x:CompileBindings="False">
-  <Grid RowDefinitions="Auto,*" Margin="18,16" MaxWidth="850">
-    <Grid ColumnDefinitions="44,*" Margin="0,0,0,16">
-      <Button Content="‹" FontSize="29" Background="#293A2F" Width="44" Height="44" Command="{Binding BackCommand}"/>
-      <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-        <TextBlock Text="Адмінпанель" FontSize="25" FontWeight="Bold"/>
-        <TextBlock Text="Максим · керування" FontSize="12" Foreground="#A8B8A9"/>
-      </StackPanel>
-    </Grid>
-    <ScrollViewer Grid.Row="1">
-      <StackPanel Spacing="14">
-        <Border Background="#28543D" CornerRadius="22" Padding="20">
-          <StackPanel Spacing="4">
-            <TextBlock Classes="eyebrow" Text="СЬОГОДНІ" Foreground="#F0C879"/>
-            <TextBlock Text="{Binding TodayTotal}" FontSize="32" FontWeight="Bold" Foreground="White"/>
-            <TextBlock Text="{Binding TodayCount, StringFormat='Закритих чеків · {0}'}" Foreground="White"/>
-          </StackPanel>
-        </Border>
-        <Button Classes="tab" Content="Переглянути статистику" Command="{Binding OpenStatsCommand}"/>
-        <TextBlock Text="Ціни меню" FontSize="22" FontWeight="Bold"/>
-        <TextBlock Text="Зміни ціну й натисни «Зберегти». Відкриті чеки зберігають попередні суми."
-                   Foreground="#A8B8A9" TextWrapping="Wrap"/>
-        <TextBlock IsVisible="{Binding HasNotice}" Text="{Binding Notice}" Foreground="#F0C879" TextWrapping="Wrap"/>
-        <ItemsControl ItemsSource="{Binding AdminProducts}">
-          <ItemsControl.ItemTemplate>
-            <DataTemplate>
-              <Border Classes="card" Padding="12" Margin="0,0,0,8">
-                <Grid ColumnDefinitions="*,86,Auto">
-                  <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="{Binding Name}" FontWeight="Bold" TextWrapping="Wrap"/>
-                    <TextBlock Text="{Binding Category}" FontSize="12" Foreground="#A8B8A9"/>
-                  </StackPanel>
-                  <TextBox Grid.Column="1" Text="{Binding PriceInput, Mode=TwoWay}" Margin="6,0" VerticalAlignment="Center"/>
-                  <Button Grid.Column="2" Content="Зберегти" Background="#28543D" Padding="10,8"
-                          Command="{Binding #Root.DataContext.SavePriceCommand}" CommandParameter="{Binding}"/>
-                </Grid>
-              </Border>
-            </DataTemplate>
-          </ItemsControl.ItemTemplate>
-        </ItemsControl>
-      </StackPanel>
-    </ScrollViewer>
-  </Grid>
+             x:Class="Coffein.Views.AdminView" x:CompileBindings="False">
+  <ScrollViewer>
+    <StackPanel MaxWidth="720" Margin="18,16" Spacing="14">
+      <Grid ColumnDefinitions="44,*">
+        <Button Content="‹" FontSize="29" Background="#293A2F" Width="44" Height="44" Command="{Binding BackCommand}"/>
+        <StackPanel Grid.Column="1" Margin="12,0,0,0">
+          <TextBlock Text="Адмінпанель" FontSize="25" FontWeight="Bold"/>
+          <TextBlock Text="Максим · керування" FontSize="12" Foreground="#A8B8A9"/>
+        </StackPanel>
+      </Grid>
+      <Border Background="#28543D" CornerRadius="22" Padding="20">
+        <StackPanel Spacing="4">
+          <TextBlock Text="{Binding ShiftStatus}" Foreground="#F0C879"/>
+          <TextBlock Text="{Binding ShiftTotal}" FontSize="32" FontWeight="Bold" Foreground="White"/>
+          <TextBlock Text="{Binding ShiftCount, StringFormat='Чеків у зміні · {0}'}" Foreground="White"/>
+        </StackPanel>
+      </Border>
+      <Button Classes="primary" Content="Зміна" Command="{Binding OpenAdminShiftCommand}"/>
+      <Button Classes="primary" Content="Ціни меню" Command="{Binding OpenAdminPricesCommand}"/>
+      <Button Classes="tab" Content="Статистика" Command="{Binding OpenStatsCommand}"/>
+    </StackPanel>
+  </ScrollViewer>
 </UserControl>
