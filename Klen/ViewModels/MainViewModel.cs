@@ -4,7 +4,7 @@ using System.Text.Json.Serialization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-namespace VillaKlen.ViewModels;
+namespace Klen.ViewModels;
 
 // Один пункт меню. ImageName відповідає назві фото в Assets/Products.
 public record Product(string Name, string Category, int Price, string ImageName)
@@ -41,7 +41,7 @@ public partial class MainViewModel : ObservableObject
 {
     private readonly List<Product> menu = new()
     {
-        // Ціни кави з меню Villa Klen.
+        // Ціни кави з меню Klen.
         new("Еспресо", "Кава", 50, "espresso"),
         new("Допіо", "Кава", 60, "doppio"),
         new("Американо", "Кава", 50, "americano"),

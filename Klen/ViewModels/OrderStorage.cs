@@ -1,4 +1,4 @@
-namespace VillaKlen.ViewModels;
+namespace Klen.ViewModels;
 
 // Під час запуску застосунок підключає збереження в localStorage.
 public static class OrderStorage

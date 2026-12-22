@@ -1,9 +1,9 @@
 using Avalonia.Controls;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
-using VillaKlen.ViewModels;
+using Klen.ViewModels;
 
-namespace VillaKlen.Views;
+namespace Klen.Views;
 
 public partial class ProductArt : UserControl
 {
@@ -18,7 +18,7 @@ public partial class ProductArt : UserControl
             if (!product.HasPhoto) { Photo.Source = null; return; }
             if (!Photos.TryGetValue(product.ImageName, out var bitmap))
             {
-                using var stream = AssetLoader.Open(new Uri($"avares://VillaKlen/Assets/Products/{product.ImageName}.jpg"));
+                using var stream = AssetLoader.Open(new Uri($"avares://Klen/Assets/Products/{product.ImageName}.jpg"));
                 bitmap = new Bitmap(stream);
                 Photos[product.ImageName] = bitmap;
             }

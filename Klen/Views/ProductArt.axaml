@@ -1,6 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="VillaKlen.Views.ProductArt" x:CompileBindings="False">
+             x:Class="Klen.Views.ProductArt" x:CompileBindings="False">
   <Grid>
     <Image Name="Photo" Stretch="UniformToFill" IsVisible="{Binding HasPhoto}"/>
     <Viewbox IsVisible="{Binding !HasPhoto}" Stretch="Uniform" Margin="10,5">

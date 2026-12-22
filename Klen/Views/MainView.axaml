@@ -2,9 +2,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vm="using:VillaKlen.ViewModels"
-             xmlns:views="using:VillaKlen.Views"
-             x:Class="VillaKlen.Views.MainView" x:Name="Root"
+             xmlns:vm="using:Klen.ViewModels"
+             xmlns:views="using:Klen.Views"
+             x:Class="Klen.Views.MainView" x:Name="Root"
              mc:Ignorable="d" d:DesignWidth="390" d:DesignHeight="844"
              x:CompileBindings="False" Background="#F6F2E9">
   <Design.DataContext><vm:MainViewModel /></Design.DataContext>
@@ -65,9 +65,9 @@
     <ScrollViewer IsVisible="{Binding IsLogin}" VerticalScrollBarVisibility="Auto">
       <StackPanel MaxWidth="380" Margin="20,32" Spacing="14" VerticalAlignment="Center">
         <Border Background="#090909" CornerRadius="18" Width="130" Height="130" HorizontalAlignment="Left" ClipToBounds="True">
-          <Image Source="avares://VillaKlen/Assets/Brand/villa-klen.png" Stretch="Uniform"/>
+          <Image Source="avares://Klen/Assets/Brand/klen-icon.png" Stretch="Uniform"/>
         </Border>
-        <TextBlock Text="Villa Klen" FontSize="34" FontWeight="Bold"/>
+        <TextBlock Text="Klen" FontSize="34" FontWeight="Bold"/>
         <TextBlock Text="Вхід працівника" FontSize="21" FontWeight="SemiBold"/>
         <TextBlock Text="Введи свій код, щоб приймати замовлення та розраховувати гостей." TextWrapping="Wrap" Foreground="#657467"/>
         <TextBox Text="{Binding Password, Mode=TwoWay}" PasswordChar="●" PlaceholderText="Код працівника" Height="52" FontSize="18"/>
@@ -81,10 +81,10 @@
           MaxWidth="1100" HorizontalAlignment="Stretch">
       <Grid Grid.Row="0" ColumnDefinitions="44,*,46,46,46" Margin="0,0,0,19">
         <Border Background="#090909" CornerRadius="13" Width="44" Height="44" ClipToBounds="True">
-          <Image Source="avares://VillaKlen/Assets/Brand/villa-klen-icon.png" Stretch="Uniform"/>
+          <Image Source="avares://Klen/Assets/Brand/klen-icon.png" Stretch="Uniform"/>
         </Border>
         <StackPanel Grid.Column="1" Margin="11,0,0,0" VerticalAlignment="Center" Spacing="1">
-          <TextBlock Text="Villa Klen" FontSize="21" FontWeight="Bold" LetterSpacing="-.7"/>
+          <TextBlock Text="Klen" FontSize="21" FontWeight="Bold" LetterSpacing="-.7"/>
           <TextBlock Text="{Binding Employee}" FontSize="12" Foreground="#657467" TextTrimming="CharacterEllipsis"/>
         </StackPanel>
         <Button Grid.Column="2" Command="{Binding OpenChecksPageCommand}" Background="#E9E5DA" Width="42" Height="44" Padding="0"

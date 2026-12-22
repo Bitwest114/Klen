@@ -1,10 +1,10 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using VillaKlen.ViewModels;
-using VillaKlen.Views;
+using Klen.ViewModels;
+using Klen.Views;
 
-namespace VillaKlen;
+namespace Klen;
 
 public partial class App : Application
 {

@@ -1,7 +1,7 @@
 using Avalonia.Controls;
 using Avalonia;
 
-namespace VillaKlen.Views;
+namespace Klen.Views;
 
 public partial class MainView : UserControl
 {
