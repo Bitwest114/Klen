@@ -11,10 +11,6 @@ public partial class MainViewModel : ObservableObject
     public ObservableCollection<CartItem> Cart { get; } = new();
     public ObservableCollection<SavedOrder> Orders { get; } = new();
     public ObservableCollection<AdminProduct> AdminProducts { get; } = new();
-    public ObservableCollection<GuestTableLink> GuestTableLinks { get; } = new();
-    public bool HasGuestTableLinks => GuestTableLinks.Count > 0;
-    [ObservableProperty] private string guestMenuStatus = "Гостьове меню запускається…";
-    public bool IsGuestLinks => Page == "guest-links";
     private SavedOrder? addingToCheck;
     private string checkoutReturnPage = "checks";
     private string statsReturnPage = "dashboard";
@@ -25,7 +21,7 @@ public partial class MainViewModel : ObservableObject
     private string category = "Кава";
     [ObservableProperty, NotifyPropertyChangedFor(nameof(IsMenu), nameof(IsCart), nameof(IsTables), nameof(IsHistory),
         nameof(IsLogin), nameof(IsDashboard), nameof(IsStats), nameof(IsChecks), nameof(IsCheckout), nameof(IsAdminPage),
-        nameof(IsKitchen), nameof(IsAdminPrices), nameof(IsAdminShift), nameof(IsAdminReports), nameof(IsGuestLinks))]
+        nameof(IsKitchen), nameof(IsAdminPrices), nameof(IsAdminShift), nameof(IsAdminReports))]
     private string page = "login";
     [ObservableProperty, NotifyPropertyChangedFor(nameof(HasNotice))] private string notice = "";
     [ObservableProperty] private string password = "";
@@ -300,7 +296,6 @@ public partial class MainViewModel : ObservableObject
         {
             "admin-prices" or "admin-shift" or "admin-reports" => "admin",
             "stats" => statsReturnPage,
-            "guest-links" => "dashboard",
             "checks" or "admin" or "kitchen" or "menu" => "dashboard",
             "history" => "checks",
             "tables" => "dashboard",
@@ -372,81 +367,6 @@ public partial class MainViewModel : ObservableObject
             }
         }
         catch (Exception) { Notice = "Не вдалося прочитати збережені ціни."; }
-    }
-    [RelayCommand] private void OpenGuestLinks()
-    {
-        Notice = ""; Page = "guest-links";
-    }
-    public void SetGuestMenu(IEnumerable<GuestTableLink> links, string status)
-    {
-        GuestTableLinks.Clear();
-        foreach (var link in links) GuestTableLinks.Add(link);
-        OnPropertyChanged(nameof(HasGuestTableLinks));
-        GuestMenuStatus = status;
-    }
-    public bool TryAddGuestOrder(int table, IReadOnlyList<GuestOrderItem> guestItems, out string message)
-    {
-        message = "Не вдалося надіслати замовлення.";
-        if (table is < 0 or > 6) { message = "Невідомий столик."; return false; }
-        if (!ShiftOpen) { message = "Зараз заклад не приймає замовлення."; return false; }
-        if (guestItems.Count is < 1 or > 30) { message = "Перевір кількість позицій."; return false; }
-
-        var lines = new List<string>();
-        var total = 0;
-        foreach (var item in guestItems)
-        {
-            var product = MenuData.Items.FirstOrDefault(p => p.ImageName == item.ImageName);
-            if (product == null || item.Quantity is < 1 or > 20)
-            { message = "У замовленні є невідома позиція."; return false; }
-            var comment = new string((item.Comment ?? "").Where(ch => !char.IsControl(ch)).ToArray()).Trim();
-            if (comment.Length > 160) comment = comment[..160];
-            var lineTotal = checked(product.Price * item.Quantity);
-            total = checked(total + lineTotal);
-            var text = $"{product.Name} × {item.Quantity}";
-            if (comment.Length > 0) text += $" ({comment})";
-            lines.Add($"{text} — {lineTotal} ₴");
-        }
-
-        var existing = table == 0 ? null : OpenChecks.FirstOrDefault(order => order.Table == table);
-        var joinedLines = existing?.ReceiptLines?.ToList()
-            ?? (existing == null ? new List<string>() : new List<string> { existing.Items });
-        joinedLines.AddRange(lines);
-        var displayItems = string.Join(", ", lines);
-        var pending = string.IsNullOrWhiteSpace(existing?.PendingKitchen)
-            ? displayItems : existing.PendingKitchen + ", " + displayItems;
-        var order = existing == null
-            ? new SavedOrder(table, displayItems, total, DateTime.Now,
-                table == 0 ? "Самовиніс · телефон" : "Гість · телефон",
-                "", "Відкрито", null, Guid.NewGuid(), pending, new(), joinedLines)
-            : existing with
-            {
-                Items = existing.Items + ", " + displayItems,
-                Total = existing.Total + total,
-                PendingKitchen = pending,
-                ReceiptLines = joinedLines
-            };
-
-        var updated = Orders.ToList();
-        if (existing == null) updated.Insert(0, order);
-        else updated[updated.IndexOf(existing)] = order;
-        try
-        {
-            OrderStorage.Write(JsonSerializer.Serialize(updated, OrderJsonContext.Default.ListSavedOrder));
-            if (existing == null) Orders.Insert(0, order);
-            else Orders[Orders.IndexOf(existing)] = order;
-            if (SelectedCheck?.Id == order.Id) SelectedCheck = order;
-            if (addingToCheck?.Id == order.Id) SetAddingToCheck(order);
-            RefreshChecks();
-            Notice = $"Гость надіслав замовлення · столик {table:00}";
-            message = table == 0 ? "Замовлення на самовиніс передано."
-                : $"Замовлення для столика {table:00} передано.";
-            return true;
-        }
-        catch (Exception)
-        {
-            message = "Не вдалося зберегти. Спробуй ще раз.";
-            return false;
-        }
     }
     [RelayCommand] private void OpenAdmin()
     {

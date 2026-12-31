@@ -4,8 +4,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 namespace Coffein.ViewModels;
 
 // Один пункт меню. ImageName відповідає назві фото в Assets/Products.
-public record GuestOrderItem(string ImageName, int Quantity, string? Comment);
-public record GuestOrderSubmission(string Token, List<GuestOrderItem> Items, bool Pickup = false);
 public record Product(string Name, string Category, int Price, string ImageName)
 {
     public string PriceText => $"{Price} ₴";

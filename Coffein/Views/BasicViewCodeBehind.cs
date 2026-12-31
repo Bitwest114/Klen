@@ -10,7 +10,6 @@ public partial class AdminView : UserControl { public AdminView() => InitializeC
 public partial class CartView : UserControl { public CartView() => InitializeComponent(); }
 public partial class ChecksView : UserControl { public ChecksView() => InitializeComponent(); }
 public partial class DashboardView : UserControl { public DashboardView() => InitializeComponent(); }
-public partial class GuestLinksView : UserControl { public GuestLinksView() => InitializeComponent(); }
 public partial class HistoryView : UserControl { public HistoryView() => InitializeComponent(); }
 public partial class KitchenView : UserControl { public KitchenView() => InitializeComponent(); }
 public partial class LoginView : UserControl { public LoginView() => InitializeComponent(); }

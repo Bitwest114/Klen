@@ -52,7 +52,6 @@
       </Grid>
       <Button Classes="primary" IsVisible="{Binding IsAdmin}" Content="Адмінпанель Максима"
               Command="{Binding OpenAdminCommand}" HorizontalAlignment="Stretch"/>
-      <Button Classes="tab" Content="Меню гостя · QR-коди" Command="{Binding OpenGuestLinksCommand}"/>
       <Button Classes="tab" Content="Виготовлення · черга замовлень" Command="{Binding OpenKitchenCommand}"/>
       <Grid ColumnDefinitions="*,*">
         <Button Classes="tab" Content="Чеки" Command="{Binding OpenChecksPageCommand}" Margin="0,0,6,0"/>
