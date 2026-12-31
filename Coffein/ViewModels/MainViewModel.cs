@@ -20,15 +20,23 @@ public partial class MainViewModel : ObservableObject
     private string statsReturnPage = "dashboard";
     private List<ShiftRecord> shifts = new() { new ShiftRecord(DateTime.Today) };
     public int[] Tables { get; } = new[] { 1, 2, 3, 4, 5, 6 };
-    [ObservableProperty] private int table = 3;
-    [ObservableProperty] private string category = "Кава";
-    [ObservableProperty] private string page = "login";
-    [ObservableProperty] private string notice = "";
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(TableText))] private int table = 3;
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(CoffeeSelected), nameof(TeaSelected), nameof(DessertsSelected))]
+    private string category = "Кава";
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(IsMenu), nameof(IsCart), nameof(IsTables), nameof(IsHistory),
+        nameof(IsLogin), nameof(IsDashboard), nameof(IsStats), nameof(IsChecks), nameof(IsCheckout), nameof(IsAdminPage),
+        nameof(IsKitchen), nameof(IsAdminPrices), nameof(IsAdminShift), nameof(IsAdminReports), nameof(IsGuestLinks))]
+    private string page = "login";
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(HasNotice))] private string notice = "";
     [ObservableProperty] private string password = "";
-    [ObservableProperty] private string employee = "";
-    [ObservableProperty] private string payment = "";
-    [ObservableProperty] private SavedOrder? selectedCheck;
-    [ObservableProperty] private string searchText = "";
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(IsAdmin), nameof(CanSave))] private string employee = "";
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(CashSelected), nameof(CardSelected), nameof(CanClose), nameof(BillPayment))]
+    private string payment = "";
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(CanClose), nameof(CanSendKitchen), nameof(KitchenStatus),
+        nameof(IsOpenReceipt), nameof(IsClosedReceipt), nameof(CanViewBill))]
+    private SavedOrder? selectedCheck;
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(HasSearch), nameof(CoffeeSelected), nameof(TeaSelected), nameof(DessertsSelected))]
+    private string searchText = "";
     public bool HasSearch => !string.IsNullOrWhiteSpace(SearchText);
     public bool NoResults => Products.Count == 0;
     public bool IsAdmin => Employee == "Максим · бармен";
@@ -36,7 +44,8 @@ public partial class MainViewModel : ObservableObject
     public bool IsAdminPrices => Page == "admin-prices";
     public bool IsAdminShift => Page == "admin-shift";
     public bool IsAdminReports => Page == "admin-reports";
-    [ObservableProperty] private DateTime reportDate = DateTime.Today;
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(ReportDateText), nameof(CanNextReportDay))]
+    private DateTime reportDate = DateTime.Today;
     public string ReportDateText => ReportDate.ToString("dd.MM.yyyy");
     public bool CanNextReportDay => ReportDate.Date < DateTime.Today;
     private IEnumerable<SavedOrder> ReportDayOrders => Orders.Where(o => o.Status == "Закрито"
@@ -67,7 +76,7 @@ public partial class MainViewModel : ObservableObject
     public string ShiftCard => $"{(ShiftOpen ? ShiftOrders.Where(o => o.Payment == "Картка").Sum(o => o.Total) : CurrentShift.Card)} ₴";
     public bool CanCloseShift => IsAdmin && ShiftOpen && !HasOpenChecks && !HasItems;
     [ObservableProperty] private bool confirmShiftClose;
-    [ObservableProperty] private bool showClosed;
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(ShowOpen))] private bool showClosed;
     public bool ShowOpen => !ShowClosed;
     public IEnumerable<SavedOrder> VisibleChecks => Orders.Where(o => o.Status == (ShowClosed ? "Закрито" : "Відкрито"));
     public bool HasVisibleChecks => VisibleChecks.Any();
@@ -150,87 +159,50 @@ public partial class MainViewModel : ObservableObject
         }
         catch (Exception) { Notice = "Не вдалося прочитати дані зміни."; }
     }
-    partial void OnPageChanged(string value)
-    {
-        OnPropertyChanged(nameof(IsMenu)); OnPropertyChanged(nameof(IsCart));
-        OnPropertyChanged(nameof(IsTables)); OnPropertyChanged(nameof(IsHistory));
-        OnPropertyChanged(nameof(IsLogin)); OnPropertyChanged(nameof(IsDashboard)); OnPropertyChanged(nameof(IsStats));
-        OnPropertyChanged(nameof(IsChecks)); OnPropertyChanged(nameof(IsCheckout));
-        OnPropertyChanged(nameof(IsAdminPage)); OnPropertyChanged(nameof(IsKitchen));
-        OnPropertyChanged(nameof(IsAdminPrices)); OnPropertyChanged(nameof(IsAdminShift));
-        OnPropertyChanged(nameof(IsAdminReports)); OnPropertyChanged(nameof(IsGuestLinks));
-    }
-    partial void OnCategoryChanged(string value)
-    {
-        OnPropertyChanged(nameof(CoffeeSelected)); OnPropertyChanged(nameof(TeaSelected));
-        OnPropertyChanged(nameof(DessertsSelected));
-    }
-    partial void OnTableChanged(int value) => OnPropertyChanged(nameof(TableText));
-    partial void OnNoticeChanged(string value) => OnPropertyChanged(nameof(HasNotice));
     partial void OnSearchTextChanged(string value)
     {
         RefreshProducts();
-        OnPropertyChanged(nameof(HasSearch));
-        OnPropertyChanged(nameof(CoffeeSelected)); OnPropertyChanged(nameof(TeaSelected));
-        OnPropertyChanged(nameof(DessertsSelected));
-    }
-    partial void OnPaymentChanged(string value)
-    {
-        OnPropertyChanged(nameof(CashSelected)); OnPropertyChanged(nameof(CardSelected));
-        OnPropertyChanged(nameof(CanClose)); OnPropertyChanged(nameof(BillPayment));
-    }
-    partial void OnSelectedCheckChanged(SavedOrder? value)
-    {
-        OnPropertyChanged(nameof(CanClose)); OnPropertyChanged(nameof(CanSendKitchen));
-        OnPropertyChanged(nameof(KitchenStatus)); OnPropertyChanged(nameof(IsOpenReceipt));
-        OnPropertyChanged(nameof(IsClosedReceipt)); OnPropertyChanged(nameof(CanViewBill));
     }
     partial void OnShowClosedChanged(bool value)
     {
-        OnPropertyChanged(nameof(ShowOpen)); RefreshVisibleChecks();
+        RefreshVisibleChecks();
     }
     private void RefreshVisibleChecks()
     {
-        OnPropertyChanged(nameof(VisibleChecks)); OnPropertyChanged(nameof(HasVisibleChecks));
+        Notify(nameof(VisibleChecks), nameof(HasVisibleChecks));
     }
     partial void OnReportDateChanged(DateTime value) => RefreshReports();
     private void RefreshReports()
     {
-        OnPropertyChanged(nameof(ReportDateText)); OnPropertyChanged(nameof(CanNextReportDay));
-        OnPropertyChanged(nameof(ReportDayTotal));
-        OnPropertyChanged(nameof(ReportDayCash)); OnPropertyChanged(nameof(ReportDayCard));
-        OnPropertyChanged(nameof(ReportDayCount)); OnPropertyChanged(nameof(ShiftReports));
-        OnPropertyChanged(nameof(HasShiftReports)); OnPropertyChanged(nameof(ShiftReportNumber));
+        Notify(nameof(ReportDayTotal), nameof(ReportDayCash), nameof(ReportDayCard), nameof(ReportDayCount),
+            nameof(ShiftReports), nameof(HasShiftReports), nameof(ShiftReportNumber));
     }
     private void RefreshShift()
     {
-        OnPropertyChanged(nameof(CurrentShift)); OnPropertyChanged(nameof(ShiftOpen));
-        OnPropertyChanged(nameof(ShiftStatus)); OnPropertyChanged(nameof(ShiftStarted));
-        OnPropertyChanged(nameof(ShiftTotal)); OnPropertyChanged(nameof(DashboardShiftTotal));
-        OnPropertyChanged(nameof(ShiftCount));
-        OnPropertyChanged(nameof(ShiftCash)); OnPropertyChanged(nameof(ShiftCard));
-        OnPropertyChanged(nameof(CanCloseShift)); OnPropertyChanged(nameof(CanSave)); RefreshReports();
+        Notify(nameof(CurrentShift), nameof(ShiftOpen), nameof(ShiftStatus), nameof(ShiftStarted), nameof(ShiftTotal),
+            nameof(DashboardShiftTotal), nameof(ShiftCount), nameof(ShiftCash), nameof(ShiftCard),
+            nameof(CanCloseShift), nameof(CanSave));
+        RefreshReports();
     }
     private void RefreshChecks()
     {
-        OnPropertyChanged(nameof(OpenChecks)); OnPropertyChanged(nameof(HasOpenChecks));
-        OnPropertyChanged(nameof(OpenChecksCount));
-        OnPropertyChanged(nameof(HasOrders)); OnPropertyChanged(nameof(KitchenJobs));
-        OnPropertyChanged(nameof(HasKitchenJobs)); RefreshVisibleChecks(); RefreshShift(); RefreshStatistics();
+        Notify(nameof(OpenChecks), nameof(HasOpenChecks), nameof(OpenChecksCount), nameof(HasOrders));
+        RefreshKitchen(); RefreshVisibleChecks(); RefreshShift(); RefreshStatistics();
     }
     private void RefreshStatistics()
     {
-        OnPropertyChanged(nameof(TodayOrders)); OnPropertyChanged(nameof(HasNoTodayOrders));
-        OnPropertyChanged(nameof(TodayCount)); OnPropertyChanged(nameof(TodayTotal));
-        OnPropertyChanged(nameof(TodayAverage)); OnPropertyChanged(nameof(TodayCash));
-        OnPropertyChanged(nameof(TodayCard)); OnPropertyChanged(nameof(MyTodayCount));
+        Notify(nameof(TodayOrders), nameof(HasNoTodayOrders), nameof(TodayCount), nameof(TodayTotal),
+            nameof(TodayAverage), nameof(TodayCash), nameof(TodayCard), nameof(MyTodayCount));
     }
     private void RefreshCart()
     {
-        OnPropertyChanged(nameof(Count)); OnPropertyChanged(nameof(TotalText));
-        OnPropertyChanged(nameof(CartLabel)); OnPropertyChanged(nameof(HasItems));
-        OnPropertyChanged(nameof(IsEmpty));
-        OnPropertyChanged(nameof(CanSave)); OnPropertyChanged(nameof(CanCloseShift));
+        Notify(nameof(Count), nameof(TotalText), nameof(CartLabel), nameof(HasItems), nameof(IsEmpty),
+            nameof(CanSave), nameof(CanCloseShift));
+    }
+    private void RefreshKitchen() => Notify(nameof(KitchenJobs), nameof(HasKitchenJobs));
+    private void Notify(params string[] properties)
+    {
+        foreach (var property in properties) OnPropertyChanged(property);
     }
     // Навчальні коди. У робочій системі перевірку виконує сервер.
     [RelayCommand] private void Login()
@@ -244,19 +216,16 @@ public partial class MainViewModel : ObservableObject
         Password = "";
         if (name.Length == 0) { Notice = "Невірний код працівника."; return; }
         Employee = name;
-        OnPropertyChanged(nameof(IsAdmin));
         Payment = "";
         Notice = "";
         Page = "dashboard";
-        OnPropertyChanged(nameof(CanSave));
         RefreshShift(); RefreshStatistics();
     }
     [RelayCommand] private void Logout()
     {
         if (HasItems) { Notice = "Спочатку збережи або очисти кошик."; return; }
         SetAddingToCheck(null);
-        Employee = ""; OnPropertyChanged(nameof(IsAdmin)); Password = ""; Payment = ""; Notice = ""; Page = "login";
-        OnPropertyChanged(nameof(CanSave));
+        Employee = ""; Password = ""; Payment = ""; Notice = ""; Page = "login";
     }
     [RelayCommand] private void SelectPayment(string method) => Payment = method;
     [RelayCommand] private void OpenDashboard() { Page = "dashboard"; Notice = ""; }
@@ -558,7 +527,7 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand] private void OpenKitchen()
     {
         if (string.IsNullOrEmpty(Employee)) return;
-        OnPropertyChanged(nameof(KitchenJobs)); OnPropertyChanged(nameof(HasKitchenJobs));
+        RefreshKitchen();
         Notice = ""; Page = "kitchen";
     }
     private bool ReplaceOrder(SavedOrder original, SavedOrder replacement)
