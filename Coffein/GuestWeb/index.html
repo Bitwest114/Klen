@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15231b">
+  <title>Coffein · меню</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="bean" aria-hidden="true">✦</span>
+      <div><strong>Coffein</strong><small id="table-label">Гостьове меню</small></div>
+    </div>
+    <span class="open-dot">Відкрито</span>
+  </header>
+  <main>
+    <section class="welcome">
+      <p class="kicker">СМАЧНОГО ВІДПОЧИНКУ</p>
+      <h1>Що бажаєте?</h1>
+      <p class="subtitle">Оберіть напої та десерти. Замовлення побачить офіціант.</p>
+    </section>
+    <label class="search-wrap">
+      <span aria-hidden="true">⌕</span>
+      <input id="search" type="search" placeholder="Знайти в меню" autocomplete="off">
+    </label>
+    <nav class="categories" aria-label="Категорії меню">
+      <button class="category active" data-category="Усе">Усе</button>
+      <button class="category" data-category="Кава">Кава</button>
+      <button class="category" data-category="Чай">Чай</button>
+      <button class="category" data-category="Десерти">Десерти</button>
+    </nav>
+    <section id="products" class="products" aria-live="polite"></section>
+    <p id="notice" class="notice" role="status"></p>
+  </main>
+
+  <button id="cart-open" class="cart-bar" type="button">
+    <span>Кошик · <b id="cart-count">0</b></span>
+    <strong id="cart-total">0 ₴</strong>
+  </button>
+
+  <dialog id="cart-dialog">
+    <form method="dialog" class="dialog-head">
+      <div><p class="kicker">ВАШЕ ЗАМОВЛЕННЯ</p><h2>Кошик</h2></div>
+      <button class="close" aria-label="Закрити кошик">×</button>
+    </form>
+    <div id="cart-items" class="cart-items"></div>
+    <p id="empty-cart" class="empty">Додайте щось смачне з меню.</p>
+    <div class="dialog-total"><span>Разом</span><strong id="dialog-total">0 ₴</strong></div>
+    <button id="send-order" class="send" type="button">Надіслати офіціанту</button>
+    <p class="fine-print">Оплату прийме офіціант після замовлення.</p>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
