@@ -67,6 +67,9 @@ main { width: min(100%, 720px); margin: 0 auto; padding: 16px 16px 0; }
 }
 h1 { margin: 9px 0 6px; font-size: clamp(26px, 7vw, 36px); letter-spacing: -.8px; }
 .subtitle { margin: 0; color: #d4dfd0; font-size: 13px; line-height: 1.45; }
+.service-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 0 0 13px; padding: 5px; border: 1px solid #34483a; border-radius: 15px; background: #1c2b21; }
+.service-option { min-height: 42px; border: 0; border-radius: 11px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; }
+.service-option.active { background: var(--gold); color: #19241b; }
 .search-wrap {
   display: flex;
   align-items: center;

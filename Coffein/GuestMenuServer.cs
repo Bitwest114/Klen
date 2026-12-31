@@ -91,10 +91,13 @@ public sealed class GuestMenuServer : IAsyncDisposable
                 return Results.Unauthorized();
 
             string message = "";
+            var orderTable = request.Pickup ? 0 : table;
             var saved = await Dispatcher.UIThread.InvokeAsync(
-                () => viewModel.TryAddGuestOrder(table, request.Items, out message));
+                () => viewModel.TryAddGuestOrder(orderTable, request.Items, out message));
             return saved
-                ? Results.Ok(new { message = $"Замовлення для столика {table:00} передано." })
+                ? Results.Ok(new { message = request.Pickup
+                    ? "Замовлення на самовиніс передано. Заберіть його біля стійки."
+                    : $"Замовлення для столика {table:00} передано." })
                 : Results.BadRequest(new { message });
         });
 

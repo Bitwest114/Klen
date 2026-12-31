@@ -418,7 +418,7 @@ public partial class MainViewModel : ObservableObject
     public bool TryAddGuestOrder(int table, IReadOnlyList<GuestOrderItem> guestItems, out string message)
     {
         message = "Не вдалося надіслати замовлення.";
-        if (table is < 1 or > 6) { message = "Невідомий столик."; return false; }
+        if (table is < 0 or > 6) { message = "Невідомий столик."; return false; }
         if (!ShiftOpen) { message = "Зараз заклад не приймає замовлення."; return false; }
         if (guestItems.Count is < 1 or > 30) { message = "Перевір кількість позицій."; return false; }
 
@@ -438,7 +438,7 @@ public partial class MainViewModel : ObservableObject
             lines.Add($"{text} — {lineTotal} ₴");
         }
 
-        var existing = OpenChecks.FirstOrDefault(order => order.Table == table);
+        var existing = table == 0 ? null : OpenChecks.FirstOrDefault(order => order.Table == table);
         var joinedLines = existing?.ReceiptLines?.ToList()
             ?? (existing == null ? new List<string>() : new List<string> { existing.Items });
         joinedLines.AddRange(lines);
@@ -446,7 +446,8 @@ public partial class MainViewModel : ObservableObject
         var pending = string.IsNullOrWhiteSpace(existing?.PendingKitchen)
             ? displayItems : existing.PendingKitchen + ", " + displayItems;
         var order = existing == null
-            ? new SavedOrder(table, displayItems, total, DateTime.Now, "Гість · телефон",
+            ? new SavedOrder(table, displayItems, total, DateTime.Now,
+                table == 0 ? "Самовиніс · телефон" : "Гість · телефон",
                 "", "Відкрито", null, Guid.NewGuid(), pending, new(), joinedLines)
             : existing with
             {
@@ -468,7 +469,8 @@ public partial class MainViewModel : ObservableObject
             if (addingToCheck?.Id == order.Id) SetAddingToCheck(order);
             RefreshChecks();
             Notice = $"Гость надіслав замовлення · столик {table:00}";
-            message = $"Замовлення для столика {table:00} передано.";
+            message = table == 0 ? "Замовлення на самовиніс передано."
+                : $"Замовлення для столика {table:00} передано.";
             return true;
         }
         catch (Exception)

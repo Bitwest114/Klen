@@ -14,6 +14,7 @@ sendButton.before(cartMessage);
 
 let menu = [];
 let category = "Усе";
+let pickup = false;
 const cart = new Map();
 
 function say(text) {
@@ -45,6 +46,18 @@ async function start() {
     say(error.message || "Не вдалося відкрити меню. Спробуйте ще раз.");
   }
 }
+
+document.querySelectorAll(".service-option").forEach(button => {
+  button.addEventListener("click", () => {
+    pickup = button.dataset.service === "pickup";
+    document.querySelectorAll(".service-option").forEach(option =>
+      option.classList.toggle("active", option === button));
+    document.querySelector("#table-label").textContent = pickup
+      ? "Самовиніс · забрати біля стійки"
+      : "Столик " + String(table).padStart(2, "0");
+    sendButton.textContent = pickup ? "Замовити на самовиніс" : "Надіслати офіціанту";
+  });
+});
 
 function drawProducts() {
   const query = search.value.trim().toLocaleLowerCase("uk");
@@ -186,14 +199,15 @@ sendButton.addEventListener("click", async () => {
     const response = await fetch("/api/orders", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token, items })
+      body: JSON.stringify({ token, items, pickup })
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.message || "Не вдалося надіслати замовлення.");
     cart.clear();
     drawCart();
     cartMessage.textContent = result.message;
-    say("Замовлення прийнято. Офіціант побачить його в системі.");
+    say(pickup ? "Замовлення прийнято. Заберіть його біля стійки."
+      : "Замовлення прийнято. Офіціант побачить його в системі.");
   } catch (error) {
     cartMessage.textContent = error.message || "Перевірте підключення та спробуйте ще раз.";
     sendButton.disabled = cart.size === 0;
